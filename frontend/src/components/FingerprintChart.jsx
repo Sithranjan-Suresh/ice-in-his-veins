@@ -100,7 +100,8 @@ export default function FingerprintChart({ players, metric, shrunk }) {
               fillOpacity={0.13}
               legendType="none"
               tooltipType="none"
-              isAnimationActive={false}
+              animationDuration={900}
+              animationEasing="ease-out"
               name={`${p.player_name} 95% CI`}
             />
           ))}
@@ -139,6 +140,8 @@ export default function FingerprintChart({ players, metric, shrunk }) {
               strokeWidth={2.5}
               dot={{ r: 4, fill: PLAYER_COLORS[idx], strokeWidth: 0 }}
               activeDot={{ r: 6 }}
+              animationDuration={900}
+              animationEasing="ease-out"
             />
           ))}
         </ComposedChart>

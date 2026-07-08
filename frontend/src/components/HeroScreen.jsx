@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { loadHeadline } from "../lib/data";
+import { loadHeadline, loadIndex } from "../lib/data";
 import "./HeroScreen.css";
+
+const FLAGSHIP_ID = "00-0039918"; // Caleb Williams
 
 // Animated leverage gauge: a semicircular dial whose needle sweeps from
 // garbage time to ice-cold as the hero loads.
@@ -49,10 +51,14 @@ function LeverageGauge() {
 
 export default function HeroScreen({ onEnter }) {
   const [headline, setHeadline] = useState(null);
+  const [flagship, setFlagship] = useState(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     loadHeadline().then(setHeadline).catch(() => setError(true));
+    loadIndex()
+      .then((idx) => setFlagship(idx.find((p) => p.player_id === FLAGSHIP_ID)))
+      .catch(() => {});
   }, []);
 
   return (
@@ -81,6 +87,20 @@ export default function HeroScreen({ onEnter }) {
       <button className="hero-cta" onClick={onEnter}>
         See the fingerprints →
       </button>
+
+      {flagship && (
+        <button className="hero-flagship" onClick={onEnter}>
+          {flagship.headshot_url && (
+            <img src={flagship.headshot_url} alt="" className="flagship-headshot" />
+          )}
+          <span>
+            <span className="flagship-label">Flagship fingerprint</span>
+            <span className="flagship-name">
+              {flagship.player_name} · {flagship.team}
+            </span>
+          </span>
+        </button>
+      )}
     </div>
   );
 }
