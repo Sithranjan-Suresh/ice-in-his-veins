@@ -1,0 +1,182 @@
+{
+  "player_id": "00-0039851",
+  "player_name": "Drake Maye",
+  "team": "NE",
+  "season_scope": "2024-2025",
+  "total_plays": 1171,
+  "baseline_epa": 0.0697,
+  "baseline_cpoe": 2.8093,
+  "bins": [
+    {
+      "bin_index": 1,
+      "leverage_range": [
+        0.0,
+        2.692
+      ],
+      "n_plays": 248,
+      "n_cpoe_plays": 193,
+      "epa_per_play_raw": 0.196,
+      "epa_per_play_shrunk": 0.1002,
+      "cpoe_raw": 10.6544,
+      "cpoe_shrunk": 4.1792,
+      "confidence_interval_epa": [
+        -0.0419,
+        0.2423
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0003,
+        0.3924
+      ],
+      "confidence_interval_cpoe": [
+        0.4064,
+        7.952
+      ],
+      "confidence_interval_cpoe_raw": [
+        4.5187,
+        16.7901
+      ],
+      "shrink_weight_epa": 0.5236,
+      "shrink_weight_cpoe": 0.3781,
+      "league_avg_epa": -0.005,
+      "league_avg_cpoe": 0.2426
+    },
+    {
+      "bin_index": 2,
+      "leverage_range": [
+        2.692,
+        3.625
+      ],
+      "n_plays": 255,
+      "n_cpoe_plays": 201,
+      "epa_per_play_raw": 0.0592,
+      "epa_per_play_shrunk": 0.0554,
+      "cpoe_raw": 1.627,
+      "cpoe_shrunk": 1.3614,
+      "confidence_interval_epa": [
+        -0.084,
+        0.1949
+      ],
+      "confidence_interval_epa_raw": [
+        -0.1304,
+        0.2488
+      ],
+      "confidence_interval_cpoe": [
+        -2.3673,
+        5.09
+      ],
+      "confidence_interval_cpoe_raw": [
+        -4.3242,
+        7.5782
+      ],
+      "shrink_weight_epa": 0.541,
+      "shrink_weight_cpoe": 0.3925,
+      "league_avg_epa": 0.051,
+      "league_avg_cpoe": 1.1898
+    },
+    {
+      "bin_index": 3,
+      "leverage_range": [
+        3.625,
+        4.223
+      ],
+      "n_plays": 225,
+      "n_cpoe_plays": 163,
+      "epa_per_play_raw": 0.0837,
+      "epa_per_play_shrunk": 0.0697,
+      "cpoe_raw": 6.5366,
+      "cpoe_shrunk": 2.8093,
+      "confidence_interval_epa": [
+        -0.072,
+        0.2113
+      ],
+      "confidence_interval_epa_raw": [
+        -0.1116,
+        0.279
+      ],
+      "confidence_interval_cpoe": [
+        -1.0578,
+        6.6764
+      ],
+      "confidence_interval_cpoe_raw": [
+        -0.0319,
+        13.1051
+      ],
+      "shrink_weight_epa": 0.5263,
+      "shrink_weight_cpoe": 0.3466,
+      "league_avg_epa": 0.054,
+      "league_avg_cpoe": 0.8321
+    },
+    {
+      "bin_index": 4,
+      "leverage_range": [
+        4.223,
+        5.042
+      ],
+      "n_plays": 234,
+      "n_cpoe_plays": 184,
+      "epa_per_play_raw": 0.1608,
+      "epa_per_play_shrunk": 0.089,
+      "cpoe_raw": 7.5805,
+      "cpoe_shrunk": 3.2222,
+      "confidence_interval_epa": [
+        -0.0594,
+        0.2373
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0532,
+        0.3749
+      ],
+      "confidence_interval_cpoe": [
+        -0.5914,
+        7.0359
+      ],
+      "confidence_interval_cpoe_raw": [
+        1.2642,
+        13.8968
+      ],
+      "shrink_weight_epa": 0.4805,
+      "shrink_weight_cpoe": 0.3645,
+      "league_avg_epa": 0.0225,
+      "league_avg_cpoe": 0.722
+    },
+    {
+      "bin_index": 5,
+      "leverage_range": [
+        5.042,
+        10.0
+      ],
+      "n_plays": 209,
+      "n_cpoe_plays": 166,
+      "epa_per_play_raw": 0.22,
+      "epa_per_play_shrunk": 0.1236,
+      "cpoe_raw": 4.5295,
+      "cpoe_shrunk": 1.2831,
+      "confidence_interval_epa": [
+        -0.0274,
+        0.2746
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0022,
+        0.4423
+      ],
+      "confidence_interval_cpoe": [
+        -2.6182,
+        5.1845
+      ],
+      "confidence_interval_cpoe_raw": [
+        -2.2113,
+        11.2703
+      ],
+      "shrink_weight_epa": 0.4618,
+      "shrink_weight_cpoe": 0.335,
+      "league_avg_epa": 0.0409,
+      "league_avg_cpoe": -0.352
+    }
+  ],
+  "actionable_insight": {
+    "sentence": "Dial up the pressure late: in leverage tier 5 of 5, Drake Maye's completion percentage over expected falls 1.5 percentage points below his own mid-leverage baseline.",
+    "trigger_bin_index": 5,
+    "metric": "cpoe",
+    "metric_delta": -1.5261
+  }
+}

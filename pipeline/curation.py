@@ -20,6 +20,7 @@ CURATED_QBS = {
     "00-0039918": "Caleb Williams",
     "00-0036389": "Jalen Hurts",
     "00-0039163": "C.J. Stroud",
+    "00-0039851": "Drake Maye",
 }
 
 

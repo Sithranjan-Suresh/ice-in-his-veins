@@ -46,5 +46,11 @@
     "player_name": "C.J. Stroud",
     "team": "HOU",
     "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tt4zrtxlhifaljhj0rn7"
+  },
+  {
+    "player_id": "00-0039851",
+    "player_name": "Drake Maye",
+    "team": "NE",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/oyap81gtzcvnfmripis1"
   }
 ]
