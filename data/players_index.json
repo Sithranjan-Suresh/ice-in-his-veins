@@ -1,0 +1,50 @@
+[
+  {
+    "player_id": "00-0033873",
+    "player_name": "Patrick Mahomes",
+    "team": "KC",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/iireqbn32cpg9fn4sfy7"
+  },
+  {
+    "player_id": "00-0036442",
+    "player_name": "Joe Burrow",
+    "team": "CIN",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gnnvcgui1cijybukk2w7"
+  },
+  {
+    "player_id": "00-0034857",
+    "player_name": "Josh Allen",
+    "team": "BUF",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/servs1fpsynfxep4rz2z"
+  },
+  {
+    "player_id": "00-0034796",
+    "player_name": "Lamar Jackson",
+    "team": "BAL",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cruqs6qpbykh7a2whd7p"
+  },
+  {
+    "player_id": "00-0033077",
+    "player_name": "Dak Prescott",
+    "team": "DAL",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/blixemm3s9sa4gmqk5yn"
+  },
+  {
+    "player_id": "00-0039918",
+    "player_name": "Caleb Williams",
+    "team": "CHI",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h4qs11kutwiw7whekmyt"
+  },
+  {
+    "player_id": "00-0036389",
+    "player_name": "Jalen Hurts",
+    "team": "PHI",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/c47i9v6gmokkun9cat9s"
+  },
+  {
+    "player_id": "00-0039163",
+    "player_name": "C.J. Stroud",
+    "team": "HOU",
+    "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tt4zrtxlhifaljhj0rn7"
+  }
+]

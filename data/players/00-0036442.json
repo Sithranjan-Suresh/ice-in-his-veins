@@ -1,0 +1,182 @@
+{
+  "player_id": "00-0036442",
+  "player_name": "Joe Burrow",
+  "team": "CIN",
+  "season_scope": "2023-2025",
+  "total_plays": 1407,
+  "baseline_epa": 0.0812,
+  "baseline_cpoe": 2.4893,
+  "bins": [
+    {
+      "bin_index": 1,
+      "leverage_range": [
+        0.0,
+        2.692
+      ],
+      "n_plays": 143,
+      "n_cpoe_plays": 122,
+      "epa_per_play_raw": -0.0225,
+      "epa_per_play_shrunk": -0.0118,
+      "cpoe_raw": 8.6339,
+      "cpoe_shrunk": 2.5721,
+      "confidence_interval_epa": [
+        -0.1729,
+        0.1492
+      ],
+      "confidence_interval_epa_raw": [
+        -0.2811,
+        0.2361
+      ],
+      "confidence_interval_cpoe": [
+        -1.494,
+        6.6383
+      ],
+      "confidence_interval_cpoe_raw": [
+        0.9167,
+        16.3512
+      ],
+      "shrink_weight_epa": 0.3879,
+      "shrink_weight_cpoe": 0.2776,
+      "league_avg_epa": -0.005,
+      "league_avg_cpoe": 0.2426
+    },
+    {
+      "bin_index": 2,
+      "leverage_range": [
+        2.692,
+        3.625
+      ],
+      "n_plays": 287,
+      "n_cpoe_plays": 252,
+      "epa_per_play_raw": 0.071,
+      "epa_per_play_shrunk": 0.0624,
+      "cpoe_raw": 3.6747,
+      "cpoe_shrunk": 2.302,
+      "confidence_interval_epa": [
+        -0.0726,
+        0.1973
+      ],
+      "confidence_interval_epa_raw": [
+        -0.1078,
+        0.2497
+      ],
+      "confidence_interval_cpoe": [
+        -1.2538,
+        5.8577
+      ],
+      "confidence_interval_cpoe_raw": [
+        -1.6403,
+        8.9897
+      ],
+      "shrink_weight_epa": 0.5701,
+      "shrink_weight_cpoe": 0.4476,
+      "league_avg_epa": 0.051,
+      "league_avg_cpoe": 1.1898
+    },
+    {
+      "bin_index": 3,
+      "leverage_range": [
+        3.625,
+        4.223
+      ],
+      "n_plays": 323,
+      "n_cpoe_plays": 288,
+      "epa_per_play_raw": 0.0982,
+      "epa_per_play_shrunk": 0.0812,
+      "cpoe_raw": 4.2574,
+      "cpoe_shrunk": 2.4893,
+      "confidence_interval_epa": [
+        -0.0466,
+        0.209
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0648,
+        0.2613
+      ],
+      "confidence_interval_cpoe": [
+        -0.9479,
+        5.9265
+      ],
+      "confidence_interval_cpoe_raw": [
+        -0.6841,
+        9.199
+      ],
+      "shrink_weight_epa": 0.6146,
+      "shrink_weight_cpoe": 0.4838,
+      "league_avg_epa": 0.054,
+      "league_avg_cpoe": 0.8321
+    },
+    {
+      "bin_index": 4,
+      "leverage_range": [
+        4.223,
+        5.042
+      ],
+      "n_plays": 362,
+      "n_cpoe_plays": 324,
+      "epa_per_play_raw": 0.1934,
+      "epa_per_play_shrunk": 0.1231,
+      "cpoe_raw": 4.0424,
+      "cpoe_shrunk": 2.3906,
+      "confidence_interval_epa": [
+        -0.0089,
+        0.2551
+      ],
+      "confidence_interval_epa_raw": [
+        0.0213,
+        0.3655
+      ],
+      "confidence_interval_cpoe": [
+        -0.9836,
+        5.7649
+      ],
+      "confidence_interval_cpoe_raw": [
+        -0.7175,
+        8.8023
+      ],
+      "shrink_weight_epa": 0.5886,
+      "shrink_weight_cpoe": 0.5025,
+      "league_avg_epa": 0.0225,
+      "league_avg_cpoe": 0.722
+    },
+    {
+      "bin_index": 5,
+      "leverage_range": [
+        5.042,
+        10.0
+      ],
+      "n_plays": 292,
+      "n_cpoe_plays": 241,
+      "epa_per_play_raw": 0.1097,
+      "epa_per_play_shrunk": 0.0784,
+      "cpoe_raw": 5.536,
+      "cpoe_shrunk": 2.135,
+      "confidence_interval_epa": [
+        -0.0604,
+        0.2172
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0783,
+        0.2977
+      ],
+      "confidence_interval_cpoe": [
+        -1.5009,
+        5.7709
+      ],
+      "confidence_interval_cpoe_raw": [
+        -0.0585,
+        11.1304
+      ],
+      "shrink_weight_epa": 0.5453,
+      "shrink_weight_cpoe": 0.4224,
+      "league_avg_epa": 0.0409,
+      "league_avg_cpoe": -0.352
+    }
+  ],
+  "actionable_insight": {
+    "sentence": "Don't bet on Joe Burrow blinking: in leverage tier 4 of 5, his EPA per play rises 0.04 points above his own mid-leverage baseline.",
+    "trigger_bin_index": 4,
+    "metric": "epa",
+    "metric_delta": 0.0419
+  }
+}

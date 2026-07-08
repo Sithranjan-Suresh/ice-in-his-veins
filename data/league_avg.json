@@ -1,0 +1,56 @@
+{
+  "season_scope": "2023-2025",
+  "n_qualifying_dropbacks": 63555,
+  "bins": [
+    {
+      "bin_index": 1,
+      "leverage_range": [
+        0.0,
+        2.692
+      ],
+      "n_plays": 12711,
+      "epa_per_play": -0.005,
+      "cpoe": 0.2426
+    },
+    {
+      "bin_index": 2,
+      "leverage_range": [
+        2.692,
+        3.625
+      ],
+      "n_plays": 12725,
+      "epa_per_play": 0.051,
+      "cpoe": 1.1898
+    },
+    {
+      "bin_index": 3,
+      "leverage_range": [
+        3.625,
+        4.223
+      ],
+      "n_plays": 12697,
+      "epa_per_play": 0.054,
+      "cpoe": 0.8321
+    },
+    {
+      "bin_index": 4,
+      "leverage_range": [
+        4.223,
+        5.042
+      ],
+      "n_plays": 12711,
+      "epa_per_play": 0.0225,
+      "cpoe": 0.722
+    },
+    {
+      "bin_index": 5,
+      "leverage_range": [
+        5.042,
+        10.0
+      ],
+      "n_plays": 12711,
+      "epa_per_play": 0.0409,
+      "cpoe": -0.352
+    }
+  ]
+}

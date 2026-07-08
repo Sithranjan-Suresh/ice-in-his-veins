@@ -1,0 +1,182 @@
+{
+  "player_id": "00-0036389",
+  "player_name": "Jalen Hurts",
+  "team": "PHI",
+  "season_scope": "2023-2025",
+  "total_plays": 1773,
+  "baseline_epa": 0.0617,
+  "baseline_cpoe": 2.8487,
+  "bins": [
+    {
+      "bin_index": 1,
+      "leverage_range": [
+        0.0,
+        2.692
+      ],
+      "n_plays": 241,
+      "n_cpoe_plays": 198,
+      "epa_per_play_raw": 0.1909,
+      "epa_per_play_shrunk": 0.0962,
+      "cpoe_raw": 5.4394,
+      "cpoe_shrunk": 2.2388,
+      "confidence_interval_epa": [
+        -0.047,
+        0.2393
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0083,
+        0.3901
+      ],
+      "confidence_interval_cpoe": [
+        -1.5156,
+        5.9932
+      ],
+      "confidence_interval_cpoe_raw": [
+        -0.6184,
+        11.4971
+      ],
+      "shrink_weight_epa": 0.5164,
+      "shrink_weight_cpoe": 0.3841,
+      "league_avg_epa": -0.005,
+      "league_avg_cpoe": 0.2426
+    },
+    {
+      "bin_index": 2,
+      "leverage_range": [
+        2.692,
+        3.625
+      ],
+      "n_plays": 356,
+      "n_cpoe_plays": 280,
+      "epa_per_play_raw": 0.0384,
+      "epa_per_play_shrunk": 0.0432,
+      "cpoe_raw": 2.7228,
+      "cpoe_shrunk": 1.916,
+      "confidence_interval_epa": [
+        -0.0834,
+        0.1697
+      ],
+      "confidence_interval_epa_raw": [
+        -0.1221,
+        0.1989
+      ],
+      "confidence_interval_cpoe": [
+        -1.5545,
+        5.3865
+      ],
+      "confidence_interval_cpoe_raw": [
+        -2.3195,
+        7.765
+      ],
+      "shrink_weight_epa": 0.622,
+      "shrink_weight_cpoe": 0.4737,
+      "league_avg_epa": 0.051,
+      "league_avg_cpoe": 1.1898
+    },
+    {
+      "bin_index": 3,
+      "leverage_range": [
+        3.625,
+        4.223
+      ],
+      "n_plays": 353,
+      "n_cpoe_plays": 283,
+      "epa_per_play_raw": 0.0661,
+      "epa_per_play_shrunk": 0.0617,
+      "cpoe_raw": 5.0384,
+      "cpoe_shrunk": 2.8487,
+      "confidence_interval_epa": [
+        -0.0626,
+        0.186
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0898,
+        0.222
+      ],
+      "confidence_interval_cpoe": [
+        -0.603,
+        6.3004
+      ],
+      "confidence_interval_cpoe_raw": [
+        0.0534,
+        10.0234
+      ],
+      "shrink_weight_epa": 0.6354,
+      "shrink_weight_cpoe": 0.4794,
+      "league_avg_epa": 0.054,
+      "league_avg_cpoe": 0.8321
+    },
+    {
+      "bin_index": 4,
+      "leverage_range": [
+        4.223,
+        5.042
+      ],
+      "n_plays": 415,
+      "n_cpoe_plays": 321,
+      "epa_per_play_raw": 0.0337,
+      "epa_per_play_shrunk": 0.0295,
+      "cpoe_raw": 3.6271,
+      "cpoe_shrunk": 2.1751,
+      "confidence_interval_epa": [
+        -0.0972,
+        0.1562
+      ],
+      "confidence_interval_epa_raw": [
+        -0.127,
+        0.1945
+      ],
+      "confidence_interval_cpoe": [
+        -1.207,
+        5.5573
+      ],
+      "confidence_interval_cpoe_raw": [
+        -1.155,
+        8.4092
+      ],
+      "shrink_weight_epa": 0.6213,
+      "shrink_weight_cpoe": 0.5002,
+      "league_avg_epa": 0.0225,
+      "league_avg_cpoe": 0.722
+    },
+    {
+      "bin_index": 5,
+      "leverage_range": [
+        5.042,
+        10.0
+      ],
+      "n_plays": 408,
+      "n_cpoe_plays": 329,
+      "epa_per_play_raw": 0.2676,
+      "epa_per_play_shrunk": 0.1829,
+      "cpoe_raw": 6.3894,
+      "cpoe_shrunk": 3.0158,
+      "confidence_interval_epa": [
+        0.057,
+        0.3087
+      ],
+      "confidence_interval_epa_raw": [
+        0.1086,
+        0.4267
+      ],
+      "confidence_interval_cpoe": [
+        -0.3685,
+        6.4001
+      ],
+      "confidence_interval_cpoe_raw": [
+        1.6012,
+        11.1775
+      ],
+      "shrink_weight_epa": 0.6262,
+      "shrink_weight_cpoe": 0.4996,
+      "league_avg_epa": 0.0409,
+      "league_avg_cpoe": -0.352
+    }
+  ],
+  "actionable_insight": {
+    "sentence": "Don't bet on Jalen Hurts blinking: in leverage tier 5 of 5, his EPA per play rises 0.12 points above his own mid-leverage baseline.",
+    "trigger_bin_index": 5,
+    "metric": "epa",
+    "metric_delta": 0.1212
+  }
+}

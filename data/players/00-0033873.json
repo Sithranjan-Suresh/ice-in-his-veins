@@ -1,0 +1,182 @@
+{
+  "player_id": "00-0033873",
+  "player_name": "Patrick Mahomes",
+  "team": "KC",
+  "season_scope": "2023-2025",
+  "total_plays": 2184,
+  "baseline_epa": 0.1626,
+  "baseline_cpoe": 3.0032,
+  "bins": [
+    {
+      "bin_index": 1,
+      "leverage_range": [
+        0.0,
+        2.692
+      ],
+      "n_plays": 194,
+      "n_cpoe_plays": 165,
+      "epa_per_play_raw": 0.088,
+      "epa_per_play_shrunk": 0.038,
+      "cpoe_raw": -2.4713,
+      "cpoe_shrunk": -0.6855,
+      "confidence_interval_epa": [
+        -0.113,
+        0.1889
+      ],
+      "confidence_interval_epa_raw": [
+        -0.134,
+        0.31
+      ],
+      "confidence_interval_cpoe": [
+        -4.5662,
+        3.1952
+      ],
+      "confidence_interval_cpoe_raw": [
+        -9.1072,
+        4.1646
+      ],
+      "shrink_weight_epa": 0.4623,
+      "shrink_weight_cpoe": 0.342,
+      "league_avg_epa": -0.005,
+      "league_avg_cpoe": 0.2426
+    },
+    {
+      "bin_index": 2,
+      "leverage_range": [
+        2.692,
+        3.625
+      ],
+      "n_plays": 497,
+      "n_cpoe_plays": 411,
+      "epa_per_play_raw": 0.072,
+      "epa_per_play_shrunk": 0.0656,
+      "cpoe_raw": 0.5405,
+      "cpoe_shrunk": 0.8202,
+      "confidence_interval_epa": [
+        -0.0478,
+        0.179
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0639,
+        0.2078
+      ],
+      "confidence_interval_cpoe": [
+        -2.3198,
+        3.9601
+      ],
+      "confidence_interval_cpoe_raw": [
+        -3.6213,
+        4.7023
+      ],
+      "shrink_weight_epa": 0.6967,
+      "shrink_weight_cpoe": 0.5692,
+      "league_avg_epa": 0.051,
+      "league_avg_cpoe": 1.1898
+    },
+    {
+      "bin_index": 3,
+      "leverage_range": [
+        3.625,
+        4.223
+      ],
+      "n_plays": 513,
+      "n_cpoe_plays": 435,
+      "epa_per_play_raw": 0.2055,
+      "epa_per_play_shrunk": 0.1626,
+      "cpoe_raw": 4.5369,
+      "cpoe_shrunk": 3.0032,
+      "confidence_interval_epa": [
+        0.0531,
+        0.2722
+      ],
+      "confidence_interval_epa_raw": [
+        0.0762,
+        0.3349
+      ],
+      "confidence_interval_cpoe": [
+        -0.0749,
+        6.0813
+      ],
+      "confidence_interval_cpoe_raw": [
+        0.516,
+        8.5577
+      ],
+      "shrink_weight_epa": 0.7169,
+      "shrink_weight_cpoe": 0.586,
+      "league_avg_epa": 0.054,
+      "league_avg_cpoe": 0.8321
+    },
+    {
+      "bin_index": 4,
+      "leverage_range": [
+        4.223,
+        5.042
+      ],
+      "n_plays": 464,
+      "n_cpoe_plays": 369,
+      "epa_per_play_raw": 0.0934,
+      "epa_per_play_shrunk": 0.0684,
+      "cpoe_raw": 5.0118,
+      "cpoe_shrunk": 3.017,
+      "confidence_interval_epa": [
+        -0.0539,
+        0.1906
+      ],
+      "confidence_interval_epa_raw": [
+        -0.0586,
+        0.2454
+      ],
+      "confidence_interval_cpoe": [
+        -0.2454,
+        6.2793
+      ],
+      "confidence_interval_cpoe_raw": [
+        0.5515,
+        9.472
+      ],
+      "shrink_weight_epa": 0.6471,
+      "shrink_weight_cpoe": 0.535,
+      "league_avg_epa": 0.0225,
+      "league_avg_cpoe": 0.722
+    },
+    {
+      "bin_index": 5,
+      "leverage_range": [
+        5.042,
+        10.0
+      ],
+      "n_plays": 516,
+      "n_cpoe_plays": 422,
+      "epa_per_play_raw": 0.214,
+      "epa_per_play_shrunk": 0.1585,
+      "cpoe_raw": 1.5781,
+      "cpoe_shrunk": 0.7317,
+      "confidence_interval_epa": [
+        0.0419,
+        0.275
+      ],
+      "confidence_interval_epa_raw": [
+        0.0726,
+        0.3554
+      ],
+      "confidence_interval_cpoe": [
+        -2.4362,
+        3.8997
+      ],
+      "confidence_interval_cpoe_raw": [
+        -2.6496,
+        5.8059
+      ],
+      "shrink_weight_epa": 0.6794,
+      "shrink_weight_cpoe": 0.5615,
+      "league_avg_epa": 0.0409,
+      "league_avg_cpoe": -0.352
+    }
+  ],
+  "actionable_insight": {
+    "sentence": "Dial up the pressure late: in leverage tier 4 of 5, Patrick Mahomes's EPA per play falls 0.09 points below his own mid-leverage baseline.",
+    "trigger_bin_index": 4,
+    "metric": "epa",
+    "metric_delta": -0.0943
+  }
+}
