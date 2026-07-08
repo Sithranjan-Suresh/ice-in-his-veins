@@ -1,13 +1,49 @@
-# Ice in His Veins
+# Ice in His Veins ❄️
 
-**A statistically honest look at how NFL quarterbacks actually perform as game leverage rises — the Pressure Fingerprint.**
+> **When the game is on the line, Josh Allen gains +0.14 EPA per play over his usual self — while Caleb Williams loses 0.17. Clutch isn't a vibe. It's a fingerprint.**
 
-Instead of asking "is this player clutch," Ice in His Veins asks: does this specific quarterback's performance rise, hold steady, or degrade as leverage increases — and where exactly is the inflection point? Each QB gets a Pressure Fingerprint: a curve of EPA/play and CPOE across five leverage bins, with empirical-Bayes shrinkage and visible confidence bands so the uncertainty is shown, not hidden.
+*AQX Sports Analytics Data Bowl 2.0 submission.*
+
+**Live demo:** _(link goes here after deployment)_
+
+## What this is
+
+Sports media treats "clutch" as a vibe — highlight reels and counting stats with no denominator. Ice in His Veins reframes the question: not *"is this player clutch?"* but *"does this specific quarterback's performance rise, hold, or degrade as leverage increases — and where exactly is the inflection point?"*
+
+The answer is a **Pressure Fingerprint**: a per-QB curve of EPA/play and CPOE across five leverage tiers, built on a formula-based leverage score, with the uncertainty **shown, not hidden** — every curve carries a 95% confidence band, and small-sample bins are honestly corrected toward league average.
+
+## The methodology in 30 seconds
+
+1. **Leverage score (0–10)** — every play is scored as the geometric mean of four dials, each between 0 and 1: how close the game is to a coin flip, how tight the score is, how little time remains, and how decisive the down-and-distance is. **No hand-picked weights.**
+
+   ```
+   leverage = 10 × (closeness × tightness × urgency × criticality)^(1/4)
+   ```
+
+2. **Five league-wide quintile bins** of that score, so every QB is measured against identical situations.
+
+3. **Empirical-Bayes shrinkage** — a QB may have only ~150 plays in the coldest bin, and small samples lie. Each bin average is pulled toward the league average for that bin, with the pull inversely proportional to sample size. The prior strength is estimated from the data itself. Toggle it off in the app to see the raw, noisier numbers.
+
+4. **Actionable output** — for every QB, a rule (identical for all players, nothing hand-authored) finds the most statistically reliable high-leverage shift and phrases it as a coaching decision: *"Dial up the pressure late: in leverage tier 4 of 5, Caleb Williams's EPA per play falls 0.17 points below his own mid-leverage baseline."*
+
+Full detail: [pipeline/README.md](pipeline/README.md).
+
+## Data
+
+nflverse public play-by-play, seasons 2023–2025, filtered to QB dropbacks with valid EPA: **63,555 plays, 188 QBs**, of which 8 marquee QBs are curated for the app (eligibility: ≥800 dropbacks and ≥40 plays in every leverage bin).
 
 ## Repository structure
 
-- `/pipeline` — Python data pipeline (nflverse play-by-play → leverage scores → binned metrics → shrinkage → JSON)
-- `/data` — precomputed static JSON output (committed for reproducibility; the frontend has no live backend)
-- `/frontend` — React SPA that renders the Pressure Fingerprints
+- [`/pipeline`](pipeline) — Python pipeline, re-runnable end-to-end: `python pipeline/run_pipeline.py`
+- [`/data`](data) — precomputed JSON (committed; the deployed app has zero backend dependency)
+- [`/frontend`](frontend) — React SPA (`npm install && npm run dev`)
 
-*Built for the AQX Sports Analytics Data Bowl 2.0.*
+## Reproducibility
+
+```bash
+pip install -r pipeline/requirements.txt
+python pipeline/run_pipeline.py        # raw nflverse data -> validated JSON in /data
+cd frontend && npm install && npm run build
+```
+
+The pipeline validates its own output against the JSON schema and re-runs deterministically — regenerated output is byte-identical to what is committed.
