@@ -1,0 +1,53 @@
+.chart-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 12px 10px;
+}
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 380px;
+  color: var(--text-faint);
+  background: var(--bg-card);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+.chart-tooltip {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tooltip-bin {
+  color: var(--text-dim);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.tooltip-ci,
+.tooltip-n {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.tooltip-league {
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
+.chart-gap {
+  margin: 12px 6px 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.08);
+  border-left: 3px solid var(--ice-dim);
+  border-radius: 6px;
+}
