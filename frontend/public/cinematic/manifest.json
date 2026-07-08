@@ -1,0 +1,12 @@
+{
+  "heroImage": "/cinematic/hero.png",
+  "slots": {
+    "hero_orbit": { "type": "none" },
+    "veins": { "type": "none" },
+    "pressure_space": { "type": "none" },
+    "fingerprint": { "type": "none" },
+    "comparison": { "type": "none" },
+    "methodology": { "type": "none" }
+  },
+  "_upgrade_instructions": "When Seedance clips are generated: for scroll-scrubbed acts set {\"type\":\"frames\",\"base\":\"/cinematic/hero_orbit/frame_\",\"count\":192,\"ext\":\"webp\",\"pad\":4} after extracting frames (ffmpeg -i clip.mp4 -vf scale=1600:-2 -q:v 72 frame_%04d.webp). For ambient loops set {\"type\":\"video\",\"src\":\"/cinematic/veins.mp4\",\"mode\":\"loop\"}; for scrubbed video set mode \"scrub\"."
+}

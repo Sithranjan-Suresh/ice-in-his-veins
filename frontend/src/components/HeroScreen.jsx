@@ -5,8 +5,9 @@ import "./HeroScreen.css";
 const FLAGSHIP_ID = "00-0039918"; // Caleb Williams
 
 // Animated leverage gauge: a semicircular dial whose needle sweeps from
-// garbage time to ice-cold as the hero loads.
-function LeverageGauge() {
+// garbage time to ice-cold as the hero loads. Exported — the cinematic hero
+// reuses it.
+export function LeverageGauge() {
   const [swept, setSwept] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setSwept(true), 300);

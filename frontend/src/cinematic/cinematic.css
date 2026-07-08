@@ -1,0 +1,771 @@
+/* ============================================================
+   THE FILM — design language
+   Obsidian black · ice blue · glass · soft blue bloom.
+   Luxury serif headlines, minimal sans body, large spacing.
+   ============================================================ */
+
+:root {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --obsidian: #04070d;
+  --glass-bg: rgba(13, 22, 38, 0.42);
+  --glass-line: rgba(103, 232, 249, 0.14);
+  --bloom: 0 0 60px rgba(56, 189, 248, 0.18);
+}
+
+.film {
+  background: var(--obsidian);
+  overflow-x: clip;
+}
+
+/* persistent particle field */
+.ice-particles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------- cinema sections ---------- */
+
+.cinema-section {
+  position: relative;
+  z-index: 2;
+}
+
+.cinema-stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cinema-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- shared film typography ---------- */
+
+.film-kicker {
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.film-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(52px, 9.5vw, 132px);
+  line-height: 1.02;
+  letter-spacing: 0.15em;
+  text-align: center;
+  margin: 18px 0 0;
+  text-shadow: 0 0 80px rgba(56, 189, 248, 0.35);
+}
+
+.film-title-veins {
+  color: var(--ice);
+  text-shadow: 0 0 40px rgba(103, 232, 249, 0.55);
+}
+
+.film-act-title {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(34px, 5.5vw, 72px);
+  letter-spacing: 0.12em;
+  text-align: center;
+  opacity: 0;
+}
+
+.film-line {
+  position: absolute;
+  bottom: 11vh;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.4vw, 28px);
+  color: var(--text-dim);
+  text-align: center;
+  width: min(80vw, 720px);
+  opacity: 0;
+}
+
+.film-line em {
+  color: var(--text);
+  font-style: italic;
+}
+
+.film-loading {
+  animation: pulse 1.6s ease-in-out infinite;
+  color: var(--text-faint);
+}
+
+.film-cta {
+  padding: 14px 34px;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  border-radius: 999px;
+  color: var(--ice);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(103, 232, 249, 0.06);
+  backdrop-filter: blur(8px);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.film-cta:hover {
+  background: rgba(103, 232, 249, 0.14);
+  box-shadow: var(--bloom);
+  transform: translateY(-2px);
+}
+
+/* ---------- glass ---------- */
+
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 241, 255, 0.07),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Act I: hero orbit ---------- */
+
+.act-hero .cinema-stage {
+  background: var(--obsidian);
+}
+
+.hero-orbit {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-orbit-backdrop {
+  position: absolute;
+  inset: -6%;
+  will-change: transform;
+}
+
+.hero-orbit-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.1) brightness(0.82);
+}
+
+.hero-orbit-silhouette {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(46% 60% at 50% 58%, rgba(56, 189, 248, 0.2), transparent 70%),
+    radial-gradient(30% 46% at 50% 52%, rgba(9, 14, 24, 0.9), transparent 75%),
+    linear-gradient(180deg, #04070d 0%, #081120 55%, #04070d 100%);
+}
+
+.hero-orbit-sweep {
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(103, 232, 249, 0.07) 18deg,
+    rgba(165, 233, 255, 0.12) 26deg,
+    rgba(103, 232, 249, 0.07) 34deg,
+    transparent 55deg,
+    transparent 360deg
+  );
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.hero-orbit-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(4, 7, 13, 0.88) 100%),
+    linear-gradient(180deg, rgba(4, 7, 13, 0.55), transparent 26%, transparent 68%, rgba(4, 7, 13, 0.92));
+  pointer-events: none;
+}
+
+.hero-orbit-content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 24px;
+  text-align: center;
+}
+
+.hero-orbit-headline {
+  max-width: 720px;
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.6;
+  color: var(--text);
+  opacity: 0;
+}
+
+.hero-orbit-lower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+}
+
+.hero-orbit-lower .gauge {
+  width: 210px;
+}
+
+.hero-orbit-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.film-flagship {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 10px 10px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(10px);
+  text-align: left;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.film-flagship:hover {
+  border-color: rgba(103, 232, 249, 0.5);
+  box-shadow: var(--bloom);
+}
+
+.film-flagship-headshot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0d1626;
+}
+
+.film-flagship-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.film-flagship-name {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.scroll-hint-line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, var(--ice), transparent);
+  animation: hintdrop 1.8s ease-in-out infinite;
+}
+
+@keyframes hintdrop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ---------- Act II: veins ---------- */
+
+.act-veins .cinema-stage {
+  background: radial-gradient(70% 70% at 50% 60%, #071120 0%, var(--obsidian) 70%);
+}
+
+.veins-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.veins-words {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw 4vw;
+  padding: 0 8vw;
+  pointer-events: none;
+}
+
+.veins-word {
+  font-size: clamp(15px, 2.2vw, 26px);
+  letter-spacing: 0.34em;
+  color: var(--ice);
+  text-shadow: 0 0 26px rgba(103, 232, 249, 0.7);
+  opacity: 0;
+}
+
+/* ---------- Act III: pressure space ---------- */
+
+.act-pressure .cinema-stage {
+  background: var(--obsidian);
+  perspective: 1100px;
+}
+
+.pressure-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pressure-field {
+  position: absolute;
+  inset: -30% 10%;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 88px,
+    rgba(103, 232, 249, 0.05) 88px,
+    rgba(103, 232, 249, 0.05) 90px
+  );
+  mask-image: radial-gradient(60% 60% at 50% 50%, #000, transparent);
+  opacity: 0;
+}
+
+.pressure-stage .film-act-title {
+  position: absolute;
+  top: 12vh;
+  left: 0;
+  right: 0;
+}
+
+.pressure-panel {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  width: min(300px, 74vw);
+  padding: 22px 26px;
+  opacity: 0;
+  will-change: transform;
+}
+
+.pressure-panel h3 {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.glass-big {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  color: var(--ice);
+}
+
+.glass-formula {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.glass-spark {
+  width: 100%;
+  color: var(--ice);
+  filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.6));
+}
+
+.glass-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 74px;
+}
+
+.glass-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 100%;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.glass-bar-fill {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--ice), rgba(14, 116, 144, 0.4));
+  box-shadow: 0 0 14px rgba(103, 232, 249, 0.35);
+}
+
+.glass-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.glass-rows em {
+  font-style: normal;
+  color: var(--ice);
+  float: right;
+}
+
+.glass-tiers {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--text-dim);
+}
+
+/* ---------- Act IV: fingerprint ---------- */
+
+.act-fingerprint .cinema-stage {
+  background: radial-gradient(60% 55% at 50% 45%, #08131f 0%, var(--obsidian) 75%);
+}
+
+.fingerprint-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.fingerprint-stage .film-act-title {
+  position: absolute;
+  top: 11vh;
+  left: 0;
+  right: 0;
+}
+
+.fingerprint-caption {
+  bottom: 9vh;
+}
+
+/* ---------- dashboard, elevated ---------- */
+
+.film-dashboard {
+  position: relative;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, var(--obsidian) 0%, #081120 14%, #081120 86%, var(--obsidian) 100%);
+  padding: 10vh 0 12vh;
+}
+
+.film-dashboard .dashboard {
+  animation: none;
+}
+
+/* glassmorphize the existing components — presentation only */
+.film-dashboard .selector-card,
+.film-dashboard .fingerprint-chart,
+.film-dashboard .insight-panel,
+.film-dashboard .methodology-card,
+.film-dashboard .dash-controls {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 241, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.film-dashboard [data-float] {
+  animation: cardfloat 7s ease-in-out infinite;
+}
+
+@keyframes cardfloat {
+  50% { transform: translateY(-6px); }
+}
+
+/* scroll reveals for dashboard children */
+.film-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.film-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Act V: comparison ---------- */
+
+.act-compare .cinema-stage {
+  background: var(--obsidian);
+  flex-direction: column;
+  gap: 4vh;
+}
+
+.compare-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5vh;
+}
+
+.compare-stage .film-act-title {
+  opacity: 1;
+}
+
+.compare-duel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 7vw, 110px);
+}
+
+.compare-side {
+  position: relative;
+  z-index: 3;
+  width: min(280px, 38vw);
+  padding: 28px 24px;
+  text-align: center;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+}
+
+.compare-side.rises { box-shadow: 0 0 70px rgba(52, 211, 153, 0.12); }
+.compare-side.falls { box-shadow: 0 0 70px rgba(251, 113, 133, 0.12); }
+
+.compare-side img {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0d1626;
+  border: 1px solid var(--glass-line);
+  margin-bottom: 12px;
+}
+
+.compare-side h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.compare-num {
+  font-size: clamp(40px, 5vw, 62px);
+  font-weight: 700;
+  margin: 10px 0 4px;
+}
+
+.compare-num.good { color: var(--good); text-shadow: 0 0 34px rgba(52, 211, 153, 0.45); }
+.compare-num.bad { color: var(--bad); text-shadow: 0 0 34px rgba(251, 113, 133, 0.45); }
+
+.compare-caption {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+
+.compare-vs {
+  z-index: 3;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--text-faint);
+  letter-spacing: 0.2em;
+  opacity: 0;
+}
+
+.compare-stream {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 26px,
+    rgba(103, 232, 249, 0.9) 26px 34px
+  );
+  filter: drop-shadow(0 0 6px rgba(103, 232, 249, 0.8));
+  opacity: 0;
+}
+
+/* ---------- Act VI: methodology ---------- */
+
+.act-method .cinema-stage {
+  background: radial-gradient(70% 60% at 50% 40%, #071120 0%, var(--obsidian) 75%);
+  perspective: 900px;
+}
+
+.method-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12vh;
+  gap: 5vh;
+}
+
+.method-chips {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  max-width: 900px;
+  padding: 0 5vw;
+}
+
+.method-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 24px;
+  opacity: 0;
+  will-change: transform;
+}
+
+.method-chip-label {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.method-chip-formula {
+  font-size: 16px;
+  color: var(--ice);
+  text-shadow: 0 0 18px rgba(103, 232, 249, 0.4);
+}
+
+.method-line {
+  bottom: 9vh;
+}
+
+/* ---------- Act VII: finale ---------- */
+
+.finale {
+  position: relative;
+  z-index: 2;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  text-align: center;
+  padding: 14vh 6vw;
+  background:
+    radial-gradient(60% 50% at 50% 30%, rgba(56, 189, 248, 0.08), transparent 70%),
+    var(--obsidian);
+}
+
+.finale-headline {
+  max-width: 760px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.finale-thesis {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(34px, 6vw, 80px);
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  text-shadow: 0 0 70px rgba(56, 189, 248, 0.3);
+}
+
+.finale-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6vh;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---------- responsiveness & motion safety ---------- */
+
+@media (max-width: 720px) {
+  .compare-duel {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .compare-stream { display: none; }
+  .compare-side { width: min(320px, 84vw); }
+  .pressure-panel { width: min(250px, 78vw); }
+  .film-line { bottom: 7vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ice-particles,
+  .scroll-hint,
+  .hero-orbit-sweep,
+  .compare-stream { display: none; }
+  .film-reveal,
+  .film-act-title,
+  .film-line,
+  .veins-word,
+  .hero-orbit-headline,
+  .hero-orbit-lower,
+  .compare-side,
+  .compare-vs,
+  .method-chip,
+  .pressure-panel,
+  .film-title {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .film-dashboard [data-float] { animation: none; }
+}
