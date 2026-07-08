@@ -1,0 +1,102 @@
+.dashboard {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dash-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.back-link {
+  align-self: flex-start;
+  color: var(--text-faint);
+  font-size: 13px;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.back-link:hover {
+  color: var(--ice);
+}
+
+.dash-header h2 {
+  font-size: 32px;
+}
+
+.dash-sub {
+  color: var(--text-dim);
+  font-size: 14px;
+  max-width: 560px;
+}
+
+.dash-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metric-toggle {
+  display: inline-flex;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.metric-btn {
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  transition: all 0.15s ease;
+}
+
+.metric-btn.active {
+  background: var(--ice-deep);
+  color: var(--text);
+}
+
+.dash-skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  background: var(--bg-card);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  min-height: 90px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.chart-skeleton {
+  min-height: 380px;
+}
+
+.dash-lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .dash-lower {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-error {
+  margin: 80px auto;
+  max-width: 480px;
+  text-align: center;
+  color: var(--bad);
+}
