@@ -1,5 +1,5 @@
 {
-  "heroImage": "/cinematic/hero.png",
+  "heroImage": "/cinematic/hero.webp",
   "slots": {
     "hero_orbit": { "type": "none" },
     "veins": { "type": "none" },

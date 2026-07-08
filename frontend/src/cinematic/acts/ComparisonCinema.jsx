@@ -8,6 +8,7 @@ import useProgressFrame, { seg, easeOut } from "../useProgressFrame";
 import { loadHeadline, loadIndex } from "../../lib/data";
 
 function Stage({ progressRef, active, duel }) {
+  const headRef = useRef(null);
   const leftRef = useRef(null);
   const rightRef = useRef(null);
   const leftNumRef = useRef(null);
@@ -16,6 +17,11 @@ function Stage({ progressRef, active, duel }) {
   const streamRef = useRef(null);
 
   useProgressFrame(progressRef, active, (p) => {
+    if (headRef.current) {
+      const t = easeOut(seg(p, 0.02, 0.2));
+      headRef.current.style.opacity = t;
+      headRef.current.style.transform = `translateY(${(1 - t) * 24}px)`;
+    }
     const enter = easeOut(seg(p, 0.02, 0.3));
     if (leftRef.current) {
       leftRef.current.style.opacity = enter;
@@ -49,9 +55,10 @@ function Stage({ progressRef, active, duel }) {
 
   return (
     <div className="compare-stage">
-      <h2 className="film-act-title">
-        TWO FINGERPRINTS. <span className="film-title-veins">ONE MOMENT.</span>
-      </h2>
+      <header className="act-head" ref={headRef}>
+        <p className="act-tier cold">L5 · ICE COLD</p>
+        <h2 className="act-name">Ice vs. <em className="hot">heat</em></h2>
+      </header>
       <div className="compare-duel">
         <div className="compare-side rises" ref={leftRef}>
           {duel.riser.headshot_url && <img src={duel.riser.headshot_url} alt="" />}

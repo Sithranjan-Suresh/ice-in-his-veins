@@ -8,6 +8,7 @@ import useSmoothScroll from "./cinematic/useSmoothScroll";
 import useDashboardReveal from "./cinematic/useDashboardReveal";
 import { loadManifest } from "./cinematic/manifest";
 import IceParticles from "./cinematic/IceParticles";
+import BroadcastFrame from "./cinematic/BroadcastFrame";
 import HeroOrbit from "./cinematic/acts/HeroOrbit";
 import Veins from "./cinematic/acts/Veins";
 import PressureSpace from "./cinematic/acts/PressureSpace";
@@ -40,6 +41,7 @@ export default function App() {
   return (
     <div className="film">
       <IceParticles />
+      <BroadcastFrame />
 
       <HeroOrbit
         asset={slots.hero_orbit}

@@ -95,7 +95,10 @@ function Stage({ progressRef, active, league }) {
         <p className="glass-rows mono">
           {bins.map((b) => (
             <span key={b.bin_index}>
-              T{b.bin_index} <em>{b.cpoe > 0 ? "+" : ""}{b.cpoe.toFixed(2)}</em>
+              T{b.bin_index}{" "}
+              <em className={b.cpoe < 0 ? "neg" : ""}>
+                {b.cpoe > 0 ? "+" : ""}{b.cpoe.toFixed(2)}
+              </em>
             </span>
           ))}
         </p>
@@ -111,9 +114,10 @@ function Stage({ progressRef, active, league }) {
   return (
     <div className="pressure-stage">
       <div className="pressure-field" ref={fieldRef} aria-hidden="true" />
-      <h2 className="film-act-title" ref={titleRef}>
-        DATA, <span className="film-title-veins">SUSPENDED.</span>
-      </h2>
+      <header className="act-head" ref={titleRef}>
+        <p className="act-tier">L3 · MEDIUM LEVERAGE</p>
+        <h2 className="act-name">Data, <em>suspended</em></h2>
+      </header>
       {panels.map((panel, i) => (
         <div
           key={panel.key}

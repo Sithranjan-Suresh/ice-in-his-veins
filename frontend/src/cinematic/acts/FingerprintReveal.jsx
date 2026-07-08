@@ -182,9 +182,10 @@ function Stage({ progressRef, active, player }) {
   return (
     <div className="fingerprint-stage">
       <canvas ref={canvasRef} className="cinema-media" aria-hidden="true" />
-      <h2 className="film-act-title" ref={titleRef}>
-        THE PRESSURE <span className="film-title-veins">FINGERPRINT</span>
-      </h2>
+      <header className="act-head" ref={titleRef}>
+        <p className="act-tier">L4 · HIGH LEVERAGE</p>
+        <h2 className="act-name">The pressure <em>fingerprint</em></h2>
+      </header>
       <p className="film-line fingerprint-caption" ref={captionRef}>
         {player ? `${player.player_name}'s actual curve — EPA per play across five
         leverage tiers, confidence band and all.` : ""}

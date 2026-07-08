@@ -50,6 +50,7 @@ function Stage({ progressRef, active }) {
   const veinsRef = useRef(null);
   const wordRefs = useRef([]);
   const lineRef = useRef(null);
+  const headRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -98,6 +99,12 @@ function Stage({ progressRef, active }) {
     }
     ctx.restore();
 
+    if (headRef.current) {
+      const t = easeOut(seg(p, 0.04, 0.22));
+      headRef.current.style.opacity = t;
+      headRef.current.style.transform = `translateY(${(1 - t) * 24}px)`;
+    }
+
     // veins hand off to analytics vocabulary
     wordRefs.current.forEach((el, i) => {
       if (!el) return;
@@ -115,6 +122,10 @@ function Stage({ progressRef, active }) {
   return (
     <div className="veins-stage">
       <canvas ref={canvasRef} className="cinema-media veins-canvas" aria-hidden="true" />
+      <header className="act-head" ref={headRef}>
+        <p className="act-tier">LEVERAGE RISING · L2</p>
+        <h2 className="act-name">It's in the <em>blood</em></h2>
+      </header>
       <div className="veins-words" aria-hidden="true">
         {WORDS.map((wd, i) => (
           <span key={wd} className="veins-word" ref={(el) => { wordRefs.current[i] = el; }}>

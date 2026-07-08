@@ -100,9 +100,10 @@ function Stage({ progressRef, active }) {
   return (
     <div className="method-stage">
       <canvas ref={canvasRef} className="cinema-media" aria-hidden="true" />
-      <h2 className="film-act-title" ref={titleRef}>
-        NOTHING <span className="film-title-veins">HIDDEN.</span>
-      </h2>
+      <header className="act-head" ref={titleRef}>
+        <p className="act-tier">APPENDIX · THE MATH</p>
+        <h2 className="act-name">Nothing <em>hidden</em></h2>
+      </header>
       <div className="method-chips">
         {FORMULAS.map((f, i) => (
           <div
