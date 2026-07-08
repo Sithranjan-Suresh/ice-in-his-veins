@@ -111,7 +111,43 @@ def export_all(df_binned, edges, league, shrunk, curated: dict[str, str]) -> Non
         )
 
     (DATA_DIR / "players_index.json").write_text(json.dumps(index, indent=2))
-    print(f"exported {len(index)} players + league_avg + index to {DATA_DIR}")
+    _export_headline(shrunk, curated)
+    print(f"exported {len(index)} players + league_avg + headline + index to {DATA_DIR}")
+
+
+def _export_headline(shrunk: pd.DataFrame, curated: dict[str, str]) -> None:
+    """Hero headline: the biggest high-leverage EPA riser vs. the biggest faller.
+
+    Rule-based, not authored: for each curated QB take the shrunk EPA delta vs.
+    their own median-leverage baseline in the top two leverage bins; the
+    headline pairs the max positive delta with the max negative delta.
+    """
+    from insights import BASELINE_BIN, HIGH_LEVERAGE_BINS
+
+    deltas = []
+    for pid, pname in curated.items():
+        rows = shrunk[shrunk["player_id"] == pid]
+        baseline = float(rows[rows["bin_index"] == BASELINE_BIN]["epa_shrunk"].iloc[0])
+        for b in HIGH_LEVERAGE_BINS:
+            row = rows[rows["bin_index"] == b].iloc[0]
+            deltas.append(
+                {
+                    "player_id": pid,
+                    "player_name": pname,
+                    "bin_index": b,
+                    "epa_delta": round(float(row["epa_shrunk"]) - baseline, 4),
+                }
+            )
+    riser = max(deltas, key=lambda d: d["epa_delta"])
+    faller = min(deltas, key=lambda d: d["epa_delta"])
+    sentence = (
+        f"When the game is on the line, {riser['player_name']} gains "
+        f"+{riser['epa_delta']:.2f} EPA per play over his usual self — "
+        f"while {faller['player_name']} loses {abs(faller['epa_delta']):.2f}. "
+        f"Clutch isn't a vibe. It's a fingerprint."
+    )
+    payload = {"sentence": sentence, "riser": riser, "faller": faller}
+    (DATA_DIR / "headline.json").write_text(json.dumps(payload, indent=2))
 
 
 if __name__ == "__main__":

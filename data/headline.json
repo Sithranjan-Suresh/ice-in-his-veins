@@ -1,0 +1,15 @@
+{
+  "sentence": "When the game is on the line, Josh Allen gains +0.14 EPA per play over his usual self \u2014 while Caleb Williams loses 0.17. Clutch isn't a vibe. It's a fingerprint.",
+  "riser": {
+    "player_id": "00-0034857",
+    "player_name": "Josh Allen",
+    "bin_index": 5,
+    "epa_delta": 0.143
+  },
+  "faller": {
+    "player_id": "00-0039918",
+    "player_name": "Caleb Williams",
+    "bin_index": 4,
+    "epa_delta": -0.1721
+  }
+}
