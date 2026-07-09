@@ -4,7 +4,7 @@
 
 *AQX Sports Analytics Data Bowl 2.0 submission.*
 
-**Live demo:** _(link goes here after deployment)_
+**Live demo:** [iceinhisveins.vercel.app](https://iceinhisveins.vercel.app)
 
 ![Ice in His Veins — full scroll demo](docs/demo.gif)
 
@@ -66,3 +66,16 @@ pytest pipeline/tests -v
 ```
 
 Unit tests on the statistics themselves, not just output schema: leverage score bounds and known-anchor sanity checks, bin edge monotonicity, and the empirical-Bayes shrinkage properties the whole product depends on — larger samples shrink less, shrunk confidence intervals are never wider than raw ones, shrink weight stays in [0, 1].
+
+## Deployment
+
+Static frontend on Vercel, no backend/server dependency — `/data` is committed to the repo and served as static assets, so the deployed app has nothing that can go down except a CDN. Config is `vercel.json` at the repo root:
+
+```json
+{
+  "buildCommand": "cd frontend && npm install && npm run build",
+  "outputDirectory": "frontend/dist"
+}
+```
+
+Redeploy with `vercel --prod` from the repo root (not `/frontend`) — the build needs the sibling `/data` directory the prebuild step copies into `frontend/public/data`.
