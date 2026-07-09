@@ -142,7 +142,7 @@ function Stage({ progressRef, active }) {
 
 export default function Veins({ asset }) {
   return (
-    <CinemaSection id="veins" asset={asset} length={2.4} className="act-veins">
+    <CinemaSection id="veins" asset={asset} length={1.9} className="act-veins">
       {({ progressRef, active }) => <Stage progressRef={progressRef} active={active} />}
     </CinemaSection>
   );

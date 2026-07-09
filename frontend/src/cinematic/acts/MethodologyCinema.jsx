@@ -125,7 +125,7 @@ function Stage({ progressRef, active }) {
 
 export default function MethodologyCinema({ asset }) {
   return (
-    <CinemaSection id="methodology" asset={asset} length={2.2} className="act-method">
+    <CinemaSection id="methodology" asset={asset} length={1.8} className="act-method">
       {({ progressRef, active }) => <Stage progressRef={progressRef} active={active} />}
     </CinemaSection>
   );

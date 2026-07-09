@@ -36,7 +36,9 @@ function Stage({ progressRef, active, duel }) {
       vsRef.current.style.opacity = t;
       vsRef.current.style.transform = `scale(${0.6 + 0.4 * t})`;
     }
-    const count = seg(p, 0.35, 0.75);
+    // finish counting soon after the cards settle (0.3) — leaving the payoff
+    // number stuck at 0.00 for most of the section reads as broken, not epic
+    const count = easeOut(seg(p, 0.22, 0.5));
     if (duel && leftNumRef.current) {
       leftNumRef.current.textContent =
         `+${(duel.riser.epa_delta * count).toFixed(2)}`;
@@ -98,7 +100,7 @@ export default function ComparisonCinema({ asset }) {
   }, []);
 
   return (
-    <CinemaSection id="comparison" asset={asset} length={2} className="act-compare">
+    <CinemaSection id="comparison" asset={asset} length={1.7} className="act-compare">
       {({ progressRef, active }) => (
         <Stage progressRef={progressRef} active={active} duel={duel} />
       )}

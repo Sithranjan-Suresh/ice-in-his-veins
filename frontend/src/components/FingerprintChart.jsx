@@ -79,10 +79,10 @@ export default function FingerprintChart({ players, metric, shrunk }) {
     <div className="chart-wrap">
       <ResponsiveContainer width="100%" height={380}>
         <ComposedChart data={rows} margin={{ top: 12, right: 24, bottom: 4, left: 0 }}>
-          <CartesianGrid stroke="#16233b" vertical={false} />
-          <XAxis dataKey="bin" tick={{ fill: "#8fa8c7", fontSize: 12 }} tickLine={false} axisLine={{ stroke: "#1d3050" }} />
+          <CartesianGrid stroke="rgba(103, 232, 249, 0.08)" vertical={false} />
+          <XAxis dataKey="bin" tick={{ fill: "#8fa8c7", fontSize: 11, fontFamily: "var(--font-mono)" }} tickLine={false} axisLine={{ stroke: "rgba(103, 232, 249, 0.16)" }} />
           <YAxis
-            tick={{ fill: "#8fa8c7", fontSize: 12 }}
+            tick={{ fill: "#8fa8c7", fontSize: 11, fontFamily: "var(--font-mono)" }}
             tickLine={false}
             axisLine={false}
             width={56}

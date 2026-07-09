@@ -201,7 +201,7 @@ export default function FingerprintReveal({ asset }) {
   }, []);
 
   return (
-    <CinemaSection id="fingerprint" asset={asset} length={2.6} className="act-fingerprint">
+    <CinemaSection id="fingerprint" asset={asset} length={2.1} className="act-fingerprint">
       {({ progressRef, active }) => (
         <Stage progressRef={progressRef} active={active} player={player} />
       )}

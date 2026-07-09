@@ -139,7 +139,7 @@ export default function PressureSpace({ asset }) {
   }, []);
 
   return (
-    <CinemaSection id="pressure" asset={asset} length={2.4} className="act-pressure">
+    <CinemaSection id="pressure" asset={asset} length={1.9} className="act-pressure">
       {({ progressRef, active }) => (
         <Stage progressRef={progressRef} active={active} league={league} />
       )}

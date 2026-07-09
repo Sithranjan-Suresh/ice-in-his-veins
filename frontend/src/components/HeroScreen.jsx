@@ -1,18 +1,37 @@
-import { useEffect, useState } from "react";
-import { loadHeadline, loadIndex } from "../lib/data";
+import { useEffect, useRef, useState } from "react";
 import "./HeroScreen.css";
 
-const FLAGSHIP_ID = "00-0039918"; // Caleb Williams
+// Animated leverage gauge: a semicircular dial whose needle points at the
+// current leverage tier. Standalone (no `progress` prop), it sweeps once
+// from garbage time to ice-cold on mount. Given a `progress` ref (0–1,
+// written every frame by a scroll driver), the needle tracks it continuously
+// instead — used by the cinematic hero so this and the broadcast-frame HUD
+// never disagree about the current leverage reading.
+const MIN_DEG = -88;
+const MAX_DEG = 72;
 
-// Animated leverage gauge: a semicircular dial whose needle sweeps from
-// garbage time to ice-cold as the hero loads. Exported — the cinematic hero
-// reuses it.
-export function LeverageGauge() {
+export function LeverageGauge({ progressRef }) {
   const [swept, setSwept] = useState(false);
+  const needleRef = useRef(null);
+
   useEffect(() => {
+    if (progressRef) return undefined; // driven externally instead
     const t = setTimeout(() => setSwept(true), 300);
     return () => clearTimeout(t);
-  }, []);
+  }, [progressRef]);
+
+  useEffect(() => {
+    if (!progressRef) return undefined;
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const p = progressRef.current || 0;
+      const deg = MIN_DEG + (MAX_DEG - MIN_DEG) * p;
+      if (needleRef.current) needleRef.current.style.transform = `rotate(${deg}deg)`;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [progressRef]);
 
   const ticks = Array.from({ length: 11 }, (_, i) => {
     const angle = (-180 + i * 18) * (Math.PI / 180);
@@ -40,68 +59,15 @@ export function LeverageGauge() {
         strokeLinecap="round"
       />
       {ticks}
-      <g className={`needle ${swept ? "swept" : ""}`}>
+      <g
+        ref={needleRef}
+        className={`needle ${progressRef ? "driven" : swept ? "swept" : ""}`}
+      >
         <line x1="150" y1="140" x2="150" y2="34" stroke="#e6f1ff" strokeWidth="3" strokeLinecap="round" />
         <circle cx="150" cy="140" r="7" fill="#67e8f9" />
       </g>
       <text x="30" y="158" fill="#5a7396" fontSize="11">garbage time</text>
       <text x="270" y="158" fill="#67e8f9" fontSize="11" textAnchor="end">ice cold</text>
     </svg>
-  );
-}
-
-export default function HeroScreen({ onEnter }) {
-  const [headline, setHeadline] = useState(null);
-  const [flagship, setFlagship] = useState(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    loadHeadline().then(setHeadline).catch(() => setError(true));
-    loadIndex()
-      .then((idx) => setFlagship(idx.find((p) => p.player_id === FLAGSHIP_ID)))
-      .catch(() => {});
-  }, []);
-
-  return (
-    <div className="hero">
-      <p className="hero-kicker">AQX Sports Analytics Data Bowl 2.0</p>
-      <h1 className="hero-title">
-        ICE IN HIS <span className="hero-veins">VEINS</span>
-      </h1>
-      <p className="hero-sub">
-        The Pressure Fingerprint — how every NFL quarterback actually performs
-        as the game gets colder, with the uncertainty shown, not hidden.
-      </p>
-
-      <LeverageGauge />
-
-      <div className="hero-headline">
-        {headline ? (
-          <p>{headline.sentence}</p>
-        ) : error ? (
-          <p>Data failed to load — refresh to retry.</p>
-        ) : (
-          <p className="hero-loading">Computing leverage…</p>
-        )}
-      </div>
-
-      <button className="hero-cta" onClick={onEnter}>
-        See the fingerprints →
-      </button>
-
-      {flagship && (
-        <button className="hero-flagship" onClick={onEnter}>
-          {flagship.headshot_url && (
-            <img src={flagship.headshot_url} alt="" className="flagship-headshot" />
-          )}
-          <span>
-            <span className="flagship-label">Flagship fingerprint</span>
-            <span className="flagship-name">
-              {flagship.player_name} · {flagship.team}
-            </span>
-          </span>
-        </button>
-      )}
-    </div>
   );
 }

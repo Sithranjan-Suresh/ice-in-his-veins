@@ -80,7 +80,7 @@ function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEn
           CALEB WILLIAMS · CHICAGO · <em>THE VEINS TAP</em>
         </p>
         <h1 className="hero-poster-title">
-          ICE IN<br />HIS VEINS<span className="heat-dot">.</span>
+          ICE IN<br />HIS VEINS<span className="heat-dot" aria-hidden="true" />
         </h1>
         <div className="hero-poster-headline">
           {headline ? (
@@ -107,7 +107,7 @@ function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEn
             </button>
           )}
           <div className="hero-gauge-slot">
-            <LeverageGauge />
+            <LeverageGauge progressRef={progressRef} />
           </div>
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function HeroOrbit({ asset, heroImage, onEnter }) {
   }, []);
 
   return (
-    <CinemaSection id="hero" asset={asset} length={2.2} className="act-hero">
+    <CinemaSection id="hero" asset={asset} length={2} className="act-hero">
       {({ progressRef, active }) => (
         <Stage
           progressRef={progressRef}

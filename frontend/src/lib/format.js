@@ -1,6 +1,8 @@
 // Shared display constants and formatters.
 
-export const PLAYER_COLORS = ["#67e8f9", "#fb7185", "#a78bfa"];
+// Ice (holds under pressure) / Heat (melts under pressure) / Silver (neutral
+// third comparison slot) — ties the chart into the film's visual thesis.
+export const PLAYER_COLORS = ["#67e8f9", "#ff5a1e", "#cbd5e1"];
 
 export const MAX_COMPARED_PLAYERS = 3;
 

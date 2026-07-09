@@ -6,6 +6,10 @@
 
 **Live demo:** _(link goes here after deployment)_
 
+![Ice in His Veins — hero](docs/screenshot-hero.png)
+
+The site is a single continuous scroll film — a broadcast-framed hero, a leverage telemetry HUD that climbs as you scroll, then the full interactive dashboard below, closing on a QB-vs-QB duel and the methodology. See [docs/screenshot-dashboard.png](docs/screenshot-dashboard.png) for the analytical core.
+
 ## What this is
 
 Sports media treats "clutch" as a vibe — highlight reels and counting stats with no denominator. Ice in His Veins reframes the question: not *"is this player clutch?"* but *"does this specific quarterback's performance rise, hold, or degrade as leverage increases — and where exactly is the inflection point?"*
@@ -30,7 +34,12 @@ Full detail: [pipeline/README.md](pipeline/README.md).
 
 ## Data
 
-nflverse public play-by-play, seasons 2023–2025, filtered to QB dropbacks with valid EPA: **63,555 plays, 188 QBs**, of which 8 marquee QBs are curated for the app (eligibility: ≥800 dropbacks and ≥40 plays in every leverage bin).
+nflverse public play-by-play, seasons 2023–2025, filtered to QB dropbacks with valid EPA: **63,555 plays, 188 QBs**, of which 9 marquee QBs are curated for the app — Mahomes, Burrow, Allen, Jackson, Prescott, Hurts, Stroud, C. Williams, and Drake Maye (eligibility: ≥800 dropbacks and ≥40 plays in every leverage bin).
+
+## Limitations
+
+- **Opponent strength isn't controlled for.** A QB's high-leverage numbers could partly reflect facing tougher defenses in close games, not just his own response to pressure. The leverage score adjusts for game state, not opponent quality — a natural next step, not yet built.
+- **Small samples stay small samples.** Shrinkage pulls noisy bins toward the league average, it doesn't manufacture more data — the coldest bin for any one QB is still ~150–300 plays, and the confidence bands say so explicitly.
 
 ## Repository structure
 

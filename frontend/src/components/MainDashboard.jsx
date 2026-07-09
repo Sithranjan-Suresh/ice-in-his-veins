@@ -46,7 +46,7 @@ export default function MainDashboard({ onBackToHero }) {
   return (
     <div className="dashboard">
       <header className="dash-header">
-        <button className="back-link" onClick={onBackToHero}>← Ice in His Veins</button>
+        <button className="back-link" onClick={onBackToHero}>↑ Back to the top</button>
         <h2>Pressure Fingerprints</h2>
         <p className="dash-sub">
           Pick up to three quarterbacks. Curves show performance per leverage

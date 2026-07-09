@@ -314,7 +314,18 @@
   text-shadow: 0 20px 80px rgba(2, 4, 9, 0.8);
 }
 
-.heat-dot { color: var(--heat); }
+/* a deliberate small circular mark, not the font's oversized period glyph */
+.heat-dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.1em;
+  margin-bottom: 0.06em;
+  border-radius: 50%;
+  background: var(--heat);
+  box-shadow: 0 0 1.2em rgba(255, 90, 30, 0.7);
+  vertical-align: baseline;
+}
 
 .hero-poster-headline {
   margin-top: 26px;
@@ -569,6 +580,12 @@
 
 .film-dashboard .dashboard { animation: none; }
 
+.film-dashboard {
+  --dashboard-max: 1080px;
+}
+
+.film-dashboard .dashboard { max-width: var(--dashboard-max); }
+
 .film-dashboard .dash-header h2 {
   font-family: var(--font-display);
   font-weight: 900;
@@ -576,18 +593,68 @@
   letter-spacing: -0.01em;
 }
 
-.film-dashboard .selector-card,
-.film-dashboard .fingerprint-chart,
-.film-dashboard .insight-panel,
-.film-dashboard .methodology-card,
-.film-dashboard .dash-controls {
+.film-dashboard .back-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* every card in the dashboard picks up the broadcast frame's glass +
+   sharp-edge language instead of the pre-cinematic rounded/teal chrome */
+.film-dashboard .player-card,
+.film-dashboard .chart-wrap,
+.film-dashboard .chart-empty,
+.film-dashboard .chart-tooltip,
+.film-dashboard .insight-card,
+.film-dashboard .methodology,
+.film-dashboard .formula,
+.film-dashboard .dash-skeleton,
+.film-dashboard .metric-toggle {
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-color: var(--glass-line);
+  border-radius: 3px;
   box-shadow:
     inset 0 1px 0 rgba(230, 241, 255, 0.06),
     0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.film-dashboard .player-headshot,
+.film-dashboard .player-headshot.placeholder {
+  border-radius: 2px;
+}
+
+.film-dashboard .panel-title,
+.film-dashboard .insight-tag,
+.film-dashboard .method-block h4,
+.film-dashboard .flagship-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+.film-dashboard .formula {
+  font-family: var(--font-mono);
+}
+
+.film-dashboard .metric-btn.active {
+  background: var(--ice);
+  color: var(--obsidian);
+  border-radius: 2px;
+}
+
+.film-dashboard .metric-toggle,
+.film-dashboard .switch {
+  border-radius: 2px;
+}
+
+.film-dashboard .switch.on { background: rgba(103, 232, 249, 0.55); }
+.film-dashboard .switch .knob { border-radius: 2px; }
+
+.film-dashboard .hero-cta,
+.film-dashboard .dash-controls button {
+  font-family: var(--font-mono);
 }
 
 .film-reveal {

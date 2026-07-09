@@ -1,39 +1,6 @@
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 48px 24px;
-  gap: 20px;
-}
-
-.hero-kicker {
-  color: var(--text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  font-size: 12px;
-}
-
-.hero-title {
-  font-size: clamp(44px, 8vw, 92px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.hero-veins {
-  background: linear-gradient(180deg, #67e8f9 0%, #38bdf8 55%, #0e7490 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-sub {
-  max-width: 560px;
-  color: var(--text-dim);
-  font-size: 17px;
-}
+/* Styles for the LeverageGauge component only — the rest of the original
+   standalone hero screen was replaced by the cinematic film (see
+   cinematic/acts/HeroOrbit.jsx) and no longer renders. */
 
 .gauge {
   width: min(340px, 80vw);
@@ -50,84 +17,8 @@
   transform: rotate(72deg);
 }
 
-.hero-headline {
-  max-width: 640px;
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--text);
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px 26px;
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-loading {
-  color: var(--text-faint);
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% { opacity: 0.4; }
-}
-
-.hero-cta {
-  margin-top: 6px;
-  padding: 13px 30px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 16px;
-  color: #04121c;
-  background: linear-gradient(135deg, #67e8f9, #38bdf8);
-  box-shadow: 0 6px 30px rgba(56, 189, 248, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.hero-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 36px rgba(56, 189, 248, 0.5);
-}
-
-.hero-flagship {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 10px;
-  padding: 8px 18px 8px 10px;
-  border-radius: 999px;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  transition: border-color 0.15s ease, transform 0.15s ease;
-  text-align: left;
-}
-
-.hero-flagship:hover {
-  border-color: var(--ice-deep);
-  transform: translateY(-1px);
-}
-
-.flagship-headshot {
-  width: 46px;
-  height: 34px;
-  object-fit: cover;
-  border-radius: 999px;
-  background: var(--bg-raised);
-}
-
-.flagship-label {
-  display: block;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--text-faint);
-}
-
-.flagship-name {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ice);
+/* scroll-driven mode (cinematic hero): the rAF loop sets rotation every
+   frame, so no CSS transition — a 2.4s ease would lag behind real scroll */
+.needle.driven {
+  transition: none;
 }
