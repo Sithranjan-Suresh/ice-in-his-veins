@@ -6,6 +6,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import useSmoothScroll from "./cinematic/useSmoothScroll";
 import useDashboardReveal from "./cinematic/useDashboardReveal";
+import useScrollTriggerRefresh from "./cinematic/useScrollTriggerRefresh";
 import { loadManifest } from "./cinematic/manifest";
 import IceParticles from "./cinematic/IceParticles";
 import BroadcastFrame from "./cinematic/BroadcastFrame";
@@ -29,6 +30,7 @@ export default function App() {
   const [manifest, setManifest] = useState(null);
 
   useDashboardReveal(dashWrapRef, !!manifest);
+  useScrollTriggerRefresh(dashWrapRef);
 
   useEffect(() => {
     loadManifest().then(setManifest);

@@ -279,15 +279,15 @@
   position: absolute;
   z-index: 3;
   left: var(--edge);
-  bottom: calc(var(--bar-h) + 9vh);
+  bottom: calc(var(--bar-h) + 6vh);
   max-width: 660px;
 }
 
 /* entrance state — gsap staggers these in on load */
+/* hidden until scroll reveals it (see HeroOrbit's useProgressFrame) — the
+   photo alone is the first impression on load */
 .hero-credit > * {
   opacity: 0;
-  visibility: hidden;
-  transform: translateY(40px);
 }
 
 .hero-kicker-mono {
@@ -295,7 +295,7 @@
   font-size: 11px;
   letter-spacing: 0.34em;
   color: var(--text-dim);
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .hero-kicker-mono em {
@@ -306,7 +306,10 @@
 .hero-poster-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(64px, 10.5vw, 148px);
+  /* scales with width AND height so a wide-but-short window (lots of
+     browser chrome eating vertical space) doesn't push the top line off
+     the top of the viewport */
+  font-size: clamp(44px, min(10.5vw, 15vh), 148px);
   line-height: 0.88;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -328,10 +331,10 @@
 }
 
 .hero-poster-headline {
-  margin-top: 26px;
+  margin-top: 18px;
   max-width: 520px;
   font-size: clamp(15px, 1.6vw, 18px);
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--text-dim);
 }
 
@@ -340,7 +343,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .hero-gauge-slot { width: 150px; opacity: 0.85; }

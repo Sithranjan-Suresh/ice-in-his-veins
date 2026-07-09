@@ -1,12 +1,11 @@
-// Act I — THE CELEBRATION. The real broadcast frame, graded cold, composed
-// like a film poster: Caleb right of center, the credit block set lower-left.
-// Scroll performs a slow push-in on the photo while the title, headline, and
-// actions stagger up. If a generated orbit sequence ever lands in the
-// manifest, it scrubs behind everything instead.
+// Act I — THE CELEBRATION. The photo is the first impression: on load, just
+// Caleb, full frame, nothing overlapping him. Scrolling is what reveals the
+// title and the rest of the credit block — the film waits for the viewer to
+// engage instead of dumping everything on them at once. If a generated
+// orbit sequence ever lands in the manifest, it scrubs behind everything.
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import CinemaSection from "../CinemaSection";
-import useProgressFrame, { seg } from "../useProgressFrame";
+import useProgressFrame, { seg, easeOut } from "../useProgressFrame";
 import { loadHeadline, loadIndex } from "../../lib/data";
 import { LeverageGauge } from "../../components/HeroScreen";
 
@@ -14,41 +13,35 @@ const FLAGSHIP_ID = "00-0039918"; // Caleb Williams
 
 function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEnter }) {
   const photoRef = useRef(null);
-  const creditRef = useRef(null);
+  const kickerRef = useRef(null);
+  const titleRef = useRef(null);
+  const headlineRef = useRef(null);
+  const lowerRef = useRef(null);
   const hintRef = useRef(null);
-  const enteredRef = useRef(false);
   const [imgOk, setImgOk] = useState(true);
 
-  // entrance plays on load — a judge landing cold sees the full credit block
-  // stagger in without touching the scroll wheel
-  useEffect(() => {
-    if (enteredRef.current || !headline) return;
-    enteredRef.current = true;
-    const targets = creditRef.current?.children;
-    if (!targets) return;
-    gsap.to(targets, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 1.15,
-      ease: "power3.out",
-      stagger: 0.14,
-      delay: 0.25,
-    });
-  }, [headline]);
-
-  // scroll drives the camera: slow push-in toward the veins tap, then the
-  // credit block lifts away as the film moves to Act II
+  // scroll drives the camera (slow push-in toward the veins tap) and reveals
+  // the credit block in sequence, then lifts it away as the film moves to
+  // Act II — nothing but the photo shows until the viewer starts scrolling
   useProgressFrame(progressRef, active, (p) => {
     if (photoRef.current) {
       const scale = 1.06 + 0.12 * p;
       photoRef.current.style.transform =
         `scale(${scale}) translate(${-2 - 4 * p}%, ${-1 - 3 * p}%)`;
     }
-    if (creditRef.current) {
-      const exit = seg(p, 0.55, 0.85);
-      creditRef.current.style.opacity = String(1 - exit);
-      creditRef.current.style.transform = `translateY(${-46 * exit}px)`;
-    }
+
+    const rise = (el, a, b, dist = 32) => {
+      if (!el) return;
+      const t = easeOut(seg(p, a, b));
+      const exit = easeOut(seg(p, 0.62, 0.88));
+      el.style.opacity = String(t * (1 - exit));
+      el.style.transform = `translateY(${(1 - t) * dist - exit * 40}px)`;
+    };
+    rise(kickerRef.current, 0.03, 0.14, 20);
+    rise(titleRef.current, 0.08, 0.24, 40);
+    rise(headlineRef.current, 0.2, 0.34);
+    rise(lowerRef.current, 0.28, 0.42);
+
     if (hintRef.current) {
       hintRef.current.style.opacity = String(Math.max(0, 1 - seg(p, 0, 0.08) * 1.4));
     }
@@ -75,21 +68,21 @@ function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEn
       )}
       <div className="hero-poster-vignette" />
 
-      <div className="hero-credit" ref={creditRef}>
-        <p className="hero-kicker-mono">
+      <div className="hero-credit">
+        <p className="hero-kicker-mono" ref={kickerRef}>
           CALEB WILLIAMS · CHICAGO · <em>THE VEINS TAP</em>
         </p>
-        <h1 className="hero-poster-title">
+        <h1 className="hero-poster-title" ref={titleRef}>
           ICE IN<br />HIS VEINS<span className="heat-dot" aria-hidden="true" />
         </h1>
-        <div className="hero-poster-headline">
+        <div className="hero-poster-headline" ref={headlineRef}>
           {headline ? (
             <p>{headline.sentence}</p>
           ) : (
             <p className="film-loading">Computing leverage…</p>
           )}
         </div>
-        <div className="hero-poster-lower">
+        <div className="hero-poster-lower" ref={lowerRef}>
           <button className="film-cta" onClick={onEnter}>
             See the fingerprints
           </button>
