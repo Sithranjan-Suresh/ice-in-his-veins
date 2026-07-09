@@ -14,6 +14,7 @@ import pandas as pd
 
 BASELINE_BIN = 3
 HIGH_LEVERAGE_BINS = [4, 5]
+Z = 1.96
 
 METRIC_LABEL = {"epa": "EPA per play", "cpoe": "completion percentage over expected"}
 METRIC_UNIT = {"epa": "points", "cpoe": "percentage points"}
@@ -40,12 +41,13 @@ def generate_insight(player_rows: pd.DataFrame, player_name: str, baseline_epa: 
                     "metric": metric,
                     "bin_index": int(row["bin_index"]),
                     "delta": float(delta),
+                    "se": float(se),
                     "reliability": abs(delta) / se,
                 }
             )
     best = max(candidates, key=lambda c: c["reliability"])
 
-    metric, b, delta = best["metric"], best["bin_index"], best["delta"]
+    metric, b, delta, se = best["metric"], best["bin_index"], best["delta"], best["se"]
     unit = METRIC_UNIT[metric]
     magnitude = abs(delta)
     amount = f"{magnitude:.1f} {unit}" if metric == "cpoe" else f"{magnitude:.2f} {unit}"
@@ -63,11 +65,16 @@ def generate_insight(player_rows: pd.DataFrame, player_name: str, baseline_epa: 
             f"above his own mid-leverage baseline."
         )
 
+    # the coaching tip carries its own uncertainty — a 95% CI on the delta
+    # that drove it, not just the delta itself
+    ci = [round(delta - Z * se, 4), round(delta + Z * se, 4)]
+
     return {
         "sentence": sentence,
         "trigger_bin_index": b,
         "metric": metric,
         "metric_delta": round(delta, 4),
+        "metric_delta_ci": ci,
     }
 
 

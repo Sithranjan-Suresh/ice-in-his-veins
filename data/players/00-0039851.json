@@ -177,6 +177,10 @@
     "sentence": "Dial up the pressure late: in leverage tier 5 of 5, Drake Maye's completion percentage over expected falls 1.5 percentage points below his own mid-leverage baseline.",
     "trigger_bin_index": 5,
     "metric": "cpoe",
-    "metric_delta": -1.5261
+    "metric_delta": -1.5261,
+    "metric_delta_ci": [
+      -5.4275,
+      2.3752
+    ]
   }
 }

@@ -6,9 +6,9 @@
 
 **Live demo:** _(link goes here after deployment)_
 
-![Ice in His Veins — hero](docs/screenshot-hero.png)
+![Ice in His Veins — full scroll demo](docs/demo.gif)
 
-The site is a single continuous scroll film — a broadcast-framed hero, a leverage telemetry HUD that climbs as you scroll, then the full interactive dashboard below, closing on a QB-vs-QB duel and the methodology. See [docs/screenshot-dashboard.png](docs/screenshot-dashboard.png) for the analytical core.
+The site is a single continuous scroll film — a broadcast-framed hero, a leverage telemetry HUD that climbs as you scroll, then the full interactive dashboard below, closing on a QB-vs-QB duel and the methodology. Static screenshots: [hero](docs/screenshot-hero.png), [dashboard](docs/screenshot-dashboard.png).
 
 ## What this is
 
@@ -28,7 +28,9 @@ The answer is a **Pressure Fingerprint**: a per-QB curve of EPA/play and CPOE ac
 
 3. **Empirical-Bayes shrinkage** — a QB may have only ~150 plays in the coldest bin, and small samples lie. Each bin average is pulled toward the league average for that bin, with the pull inversely proportional to sample size. The prior strength is estimated from the data itself. Toggle it off in the app to see the raw, noisier numbers.
 
-4. **Actionable output** — for every QB, a rule (identical for all players, nothing hand-authored) finds the most statistically reliable high-leverage shift and phrases it as a coaching decision: *"Dial up the pressure late: in leverage tier 4 of 5, Caleb Williams's EPA per play falls 0.17 points below his own mid-leverage baseline."*
+4. **Actionable output** — for every QB, a rule (identical for all players, nothing hand-authored) finds the most statistically reliable high-leverage shift and phrases it as a coaching decision: *"Dial up the pressure late: in leverage tier 4 of 5, Caleb Williams's EPA per play falls 0.17 points below his own mid-leverage baseline."* — with its own 95% CI shown alongside it, so the tip carries its own uncertainty, not just the headline number.
+
+**The proof, not just the claim:** at the coldest leverage tier, the raw CPOE numbers a traditional "clutch" stat would report span **8.2 points** between the best and worst QB in this list. Once each number is honestly corrected for its own sample size, that spread shrinks to **4.0 points** — the naive stat overstates real separation by **~2.0×**. That's not asserted, it's computed from this app's own committed data (`data/shrinkage_proof.json`, reproducible via `pipeline/export.py`).
 
 Full detail: [pipeline/README.md](pipeline/README.md).
 
@@ -56,3 +58,11 @@ cd frontend && npm install && npm run build
 ```
 
 The pipeline validates its own output against the JSON schema and re-runs deterministically — regenerated output is byte-identical to what is committed.
+
+## Testing
+
+```bash
+pytest pipeline/tests -v
+```
+
+Unit tests on the statistics themselves, not just output schema: leverage score bounds and known-anchor sanity checks, bin edge monotonicity, and the empirical-Bayes shrinkage properties the whole product depends on — larger samples shrink less, shrunk confidence intervals are never wider than raw ones, shrink weight stays in [0, 1].

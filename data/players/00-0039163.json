@@ -177,6 +177,10 @@
     "sentence": "Don't bet on C.J. Stroud blinking: in leverage tier 4 of 5, his completion percentage over expected rises 3.8 percentage points above his own mid-leverage baseline.",
     "trigger_bin_index": 4,
     "metric": "cpoe",
-    "metric_delta": 3.7925
+    "metric_delta": 3.7925,
+    "metric_delta_ci": [
+      0.4104,
+      7.1747
+    ]
   }
 }

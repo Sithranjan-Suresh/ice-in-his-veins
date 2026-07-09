@@ -177,6 +177,10 @@
     "sentence": "Don't bet on Josh Allen blinking: in leverage tier 5 of 5, his EPA per play rises 0.14 points above his own mid-leverage baseline.",
     "trigger_bin_index": 5,
     "metric": "epa",
-    "metric_delta": 0.143
+    "metric_delta": 0.143,
+    "metric_delta_ci": [
+      0.0169,
+      0.2692
+    ]
   }
 }

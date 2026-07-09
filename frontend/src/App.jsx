@@ -3,7 +3,7 @@
 // the analytical heart, and two more acts close the argument. Each act's
 // visuals come from the cinematic manifest — generated Seedance sequences
 // when present, procedural ice otherwise.
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import useSmoothScroll from "./cinematic/useSmoothScroll";
 import useDashboardReveal from "./cinematic/useDashboardReveal";
 import { loadManifest } from "./cinematic/manifest";
@@ -16,8 +16,12 @@ import FingerprintReveal from "./cinematic/acts/FingerprintReveal";
 import ComparisonCinema from "./cinematic/acts/ComparisonCinema";
 import MethodologyCinema from "./cinematic/acts/MethodologyCinema";
 import Finale from "./cinematic/acts/Finale";
-import MainDashboard from "./components/MainDashboard";
 import "./cinematic/cinematic.css";
+
+// MainDashboard pulls in recharts (~150kB+) — it's four pinned acts below
+// the fold, so it loads in the background while the film plays instead of
+// blocking the hero's first paint.
+const MainDashboard = lazy(() => import("./components/MainDashboard"));
 
 export default function App() {
   const lenisRef = useSmoothScroll();
@@ -53,7 +57,15 @@ export default function App() {
       <FingerprintReveal asset={slots.fingerprint} />
 
       <section className="film-dashboard" id="dashboard" ref={dashWrapRef}>
-        <MainDashboard onBackToHero={() => scrollTo("#hero")} />
+        <Suspense
+          fallback={
+            <p style={{ textAlign: "center", padding: "20vh 0", color: "var(--text-faint)" }}>
+              Loading the fingerprint room…
+            </p>
+          }
+        >
+          <MainDashboard onBackToHero={() => scrollTo("#hero")} />
+        </Suspense>
       </section>
 
       <ComparisonCinema asset={slots.comparison} />

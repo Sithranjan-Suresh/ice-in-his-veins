@@ -3,9 +3,10 @@
 // not explained — a scatter of noisy estimates converges toward the league
 // mean as scroll advances. The full plain-language card stays in the
 // dashboard above; this is its cinematic echo.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import CinemaSection from "../CinemaSection";
 import useProgressFrame, { seg, easeOut, easeInOut } from "../useProgressFrame";
+import { loadShrinkageProof } from "../../lib/data";
 
 function mulberry(seed) {
   let a = seed;
@@ -24,11 +25,12 @@ const FORMULAS = [
   { key: "band", label: "the uncertainty", text: "θ̂ ± 1.96 · σ/√(n + k)" },
 ];
 
-function Stage({ progressRef, active }) {
+function Stage({ progressRef, active, proof }) {
   const canvasRef = useRef(null);
   const chipRefs = useRef([]);
   const titleRef = useRef(null);
   const lineRef = useRef(null);
+  const proofRef = useRef(null);
   const dotsRef = useRef(null);
 
   useEffect(() => {
@@ -91,9 +93,14 @@ function Stage({ progressRef, active }) {
     ctx.globalAlpha = 1;
 
     if (lineRef.current) {
-      const t = easeOut(seg(p, 0.72, 0.92));
+      const t = easeOut(seg(p, 0.55, 0.72));
       lineRef.current.style.opacity = t;
       lineRef.current.style.transform = `translateY(${(1 - t) * 20}px)`;
+    }
+    if (proofRef.current) {
+      const t = easeOut(seg(p, 0.78, 0.97));
+      proofRef.current.style.opacity = t;
+      proofRef.current.style.transform = `translateY(${(1 - t) * 24}px)`;
     }
   });
 
@@ -119,14 +126,32 @@ function Stage({ progressRef, active }) {
       <p className="film-line method-line" ref={lineRef}>
         Small samples lie. <em>We shrink them toward the truth — visibly.</em>
       </p>
+      {proof && (
+        <div className="method-proof" ref={proofRef}>
+          <span className="method-proof-ratio mono">{proof.overstatement_ratio}×</span>
+          <p className="method-proof-text">
+            The naive stat at the coldest tier overstates real separation between
+            QBs by about <strong>{proof.overstatement_ratio}×</strong> — {proof.raw_spread.toFixed(1)}
+            pts of raw CPOE spread shrinks to {proof.shrunk_spread.toFixed(1)} once honestly corrected.
+            That's not a claim. It's this app's own numbers, before and after.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
 
 export default function MethodologyCinema({ asset }) {
+  const [proof, setProof] = useState(null);
+  useEffect(() => {
+    loadShrinkageProof().then(setProof).catch(() => {});
+  }, []);
+
   return (
-    <CinemaSection id="methodology" asset={asset} length={1.8} className="act-method">
-      {({ progressRef, active }) => <Stage progressRef={progressRef} active={active} />}
+    <CinemaSection id="methodology" asset={asset} length={2.1} className="act-method">
+      {({ progressRef, active }) => (
+        <Stage progressRef={progressRef} active={active} proof={proof} />
+      )}
     </CinemaSection>
   );
 }

@@ -21,6 +21,10 @@ export function loadHeadline() {
   return fetchJson("/data/headline.json");
 }
 
+export function loadShrinkageProof() {
+  return fetchJson("/data/shrinkage_proof.json");
+}
+
 export async function loadPlayer(playerId) {
   if (!playerCache.has(playerId)) {
     playerCache.set(playerId, fetchJson(`/data/players/${playerId}.json`));

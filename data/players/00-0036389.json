@@ -177,6 +177,10 @@
     "sentence": "Don't bet on Jalen Hurts blinking: in leverage tier 5 of 5, his EPA per play rises 0.12 points above his own mid-leverage baseline.",
     "trigger_bin_index": 5,
     "metric": "epa",
-    "metric_delta": 0.1212
+    "metric_delta": 0.1212,
+    "metric_delta_ci": [
+      -0.0047,
+      0.247
+    ]
   }
 }

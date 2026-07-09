@@ -177,6 +177,10 @@
     "sentence": "Don't bet on Joe Burrow blinking: in leverage tier 4 of 5, his EPA per play rises 0.04 points above his own mid-leverage baseline.",
     "trigger_bin_index": 4,
     "metric": "epa",
-    "metric_delta": 0.0419
+    "metric_delta": 0.0419,
+    "metric_delta_ci": [
+      -0.0902,
+      0.1739
+    ]
   }
 }

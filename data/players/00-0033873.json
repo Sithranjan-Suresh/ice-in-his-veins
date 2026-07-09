@@ -177,6 +177,10 @@
     "sentence": "Dial up the pressure late: in leverage tier 4 of 5, Patrick Mahomes's EPA per play falls 0.09 points below his own mid-leverage baseline.",
     "trigger_bin_index": 4,
     "metric": "epa",
-    "metric_delta": -0.0943
+    "metric_delta": -0.0943,
+    "metric_delta_ci": [
+      -0.2165,
+      0.028
+    ]
   }
 }

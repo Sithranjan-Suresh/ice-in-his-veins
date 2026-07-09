@@ -826,6 +826,46 @@
   text-shadow: 0 0 18px rgba(103, 232, 249, 0.4);
 }
 
+.method-line {
+  bottom: 21vh;
+}
+
+.method-proof {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(var(--bar-h) + 6vh);
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: 760px;
+  padding: 18px 26px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  border-left: 3px solid var(--heat);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+}
+
+.method-proof-ratio {
+  flex: none;
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 700;
+  color: var(--heat);
+  text-shadow: 0 0 30px rgba(255, 90, 30, 0.4);
+}
+
+.method-proof-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.method-proof-text strong {
+  color: var(--text);
+}
+
 /* ---------- Act VII: finale ---------- */
 
 .finale {
@@ -919,6 +959,7 @@
   .compare-side,
   .compare-vs,
   .method-chip,
+  .method-proof,
   .pressure-panel {
     opacity: 1 !important;
     transform: none !important;

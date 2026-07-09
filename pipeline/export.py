@@ -112,7 +112,50 @@ def export_all(df_binned, edges, league, shrunk, curated: dict[str, str]) -> Non
 
     (DATA_DIR / "players_index.json").write_text(json.dumps(index, indent=2))
     _export_headline(shrunk, curated)
+    _export_shrinkage_proof(shrunk, curated)
     print(f"exported {len(index)} players + league_avg + headline + index to {DATA_DIR}")
+
+
+def _export_shrinkage_proof(shrunk: pd.DataFrame, curated: dict[str, str]) -> None:
+    """The empirical case for shrinkage: at the coldest bin (5, the smallest
+    samples), how much does honest correction compress the apparent spread
+    between QBs versus the raw, naive numbers a traditional "clutch" stat
+    would report? This is the old-stat-vs-new-metric proof, computed from
+    the same numbers already shown in the app — not a separate claim.
+    """
+    rows = shrunk[shrunk["bin_index"] == 5]
+    entries = [
+        {
+            "player_id": pid,
+            "player_name": pname,
+            "cpoe_raw": round(float(rows[rows["player_id"] == pid]["cpoe_raw"].iloc[0]), 4),
+            "cpoe_shrunk": round(float(rows[rows["player_id"] == pid]["cpoe_shrunk"].iloc[0]), 4),
+        }
+        for pid, pname in curated.items()
+    ]
+    raw_vals = [e["cpoe_raw"] for e in entries]
+    shrunk_vals = [e["cpoe_shrunk"] for e in entries]
+    raw_spread = max(raw_vals) - min(raw_vals)
+    shrunk_spread = max(shrunk_vals) - min(shrunk_vals)
+    overstatement = round(raw_spread / shrunk_spread, 2) if shrunk_spread else None
+
+    payload = {
+        "bin_index": 5,
+        "metric": "cpoe",
+        "entries": sorted(entries, key=lambda e: -e["cpoe_raw"]),
+        "raw_spread": round(raw_spread, 4),
+        "shrunk_spread": round(shrunk_spread, 4),
+        "overstatement_ratio": overstatement,
+        "sentence": (
+            f"At the coldest leverage tier, the naive numbers a traditional "
+            f"“clutch” stat would report span {raw_spread:.1f} points of CPOE "
+            f"between the best and worst QB in this list. Once each number is "
+            f"honestly corrected for its own sample size, that spread shrinks to "
+            f"{shrunk_spread:.1f} points — the raw stat overstates real separation "
+            f"by about {overstatement:.1f}×."
+        ),
+    }
+    (DATA_DIR / "shrinkage_proof.json").write_text(json.dumps(payload, indent=2))
 
 
 def _export_headline(shrunk: pd.DataFrame, curated: dict[str, str]) -> None:

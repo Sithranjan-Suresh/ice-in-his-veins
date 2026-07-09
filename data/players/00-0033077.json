@@ -177,6 +177,10 @@
     "sentence": "Dial up the pressure late: in leverage tier 5 of 5, Dak Prescott's completion percentage over expected falls 1.0 percentage points below his own mid-leverage baseline.",
     "trigger_bin_index": 5,
     "metric": "cpoe",
-    "metric_delta": -1.0058
+    "metric_delta": -1.0058,
+    "metric_delta_ci": [
+      -4.6259,
+      2.6143
+    ]
   }
 }

@@ -177,6 +177,10 @@
     "sentence": "Dial up the pressure late: in leverage tier 4 of 5, Caleb Williams's EPA per play falls 0.17 points below his own mid-leverage baseline.",
     "trigger_bin_index": 4,
     "metric": "epa",
-    "metric_delta": -0.1721
+    "metric_delta": -0.1721,
+    "metric_delta_ci": [
+      -0.3111,
+      -0.0331
+    ]
   }
 }

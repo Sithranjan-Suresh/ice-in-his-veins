@@ -1,0 +1,64 @@
+{
+  "bin_index": 5,
+  "metric": "cpoe",
+  "entries": [
+    {
+      "player_id": "00-0036389",
+      "player_name": "Jalen Hurts",
+      "cpoe_raw": 6.3894,
+      "cpoe_shrunk": 3.0158
+    },
+    {
+      "player_id": "00-0036442",
+      "player_name": "Joe Burrow",
+      "cpoe_raw": 5.536,
+      "cpoe_shrunk": 2.135
+    },
+    {
+      "player_id": "00-0039851",
+      "player_name": "Drake Maye",
+      "cpoe_raw": 4.5295,
+      "cpoe_shrunk": 1.2831
+    },
+    {
+      "player_id": "00-0034857",
+      "player_name": "Josh Allen",
+      "cpoe_raw": 3.1454,
+      "cpoe_shrunk": 1.4214
+    },
+    {
+      "player_id": "00-0033077",
+      "player_name": "Dak Prescott",
+      "cpoe_raw": 2.2703,
+      "cpoe_shrunk": 0.7688
+    },
+    {
+      "player_id": "00-0034796",
+      "player_name": "Lamar Jackson",
+      "cpoe_raw": 2.2217,
+      "cpoe_shrunk": 0.7879
+    },
+    {
+      "player_id": "00-0033873",
+      "player_name": "Patrick Mahomes",
+      "cpoe_raw": 1.5781,
+      "cpoe_shrunk": 0.7317
+    },
+    {
+      "player_id": "00-0039918",
+      "player_name": "Caleb Williams",
+      "cpoe_raw": 0.5611,
+      "cpoe_shrunk": -0.0019
+    },
+    {
+      "player_id": "00-0039163",
+      "player_name": "C.J. Stroud",
+      "cpoe_raw": -1.7804,
+      "cpoe_shrunk": -1.0119
+    }
+  ],
+  "raw_spread": 8.1698,
+  "shrunk_spread": 4.0277,
+  "overstatement_ratio": 2.03,
+  "sentence": "At the coldest leverage tier, the naive numbers a traditional \u201cclutch\u201d stat would report span 8.2 points of CPOE between the best and worst QB in this list. Once each number is honestly corrected for its own sample size, that spread shrinks to 4.0 points \u2014 the raw stat overstates real separation by about 2.0\u00d7."
+}
