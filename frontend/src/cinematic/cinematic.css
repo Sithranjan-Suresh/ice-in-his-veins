@@ -579,6 +579,11 @@
   background:
     linear-gradient(180deg, var(--obsidian) 0%, #081120 14%, #081120 86%, var(--obsidian) 100%);
   padding: 12vh 0 14vh;
+  /* reserve roughly the real dashboard's height from first paint, before
+     its lazy chunk even loads — every pinned act below it computes its
+     scroll position from this element's layout, so minimizing the shift
+     once the real content mounts matters more than getting it exact */
+  min-height: 1500px;
 }
 
 .film-dashboard .dashboard { animation: none; }
