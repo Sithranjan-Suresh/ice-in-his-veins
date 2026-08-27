@@ -45,9 +45,38 @@ nflverse public play-by-play, seasons 2023–2025, filtered to QB dropbacks with
 
 ## Repository structure
 
-- [`/pipeline`](pipeline) — Python pipeline, re-runnable end-to-end: `python pipeline/run_pipeline.py`
+- [`/pipeline`](pipeline) — Python pipeline, re-runnable end-to-end: `python pipeline/run_pipeline.py`. Its aggregation stage runs on SQL (DuckDB) — see below.
 - [`/data`](data) — precomputed JSON (committed; the deployed app has zero backend dependency)
 - [`/frontend`](frontend) — React SPA (`npm install && npm run dev`)
+
+## SQL in the pipeline
+
+The core aggregation stage — [`pipeline/metrics.py`](pipeline/metrics.py) — runs as SQL, via [DuckDB](https://duckdb.org), an embedded (serverless, in-process) analytical database. It replaced what used to be pandas `.groupby().agg()` calls.
+
+Two `GROUP BY` queries do the work, both run directly against the binned play-by-play DataFrame in memory — no export/import step, no `.db` file, no server:
+
+1. **`player_bin_metrics`** — for the 9 curated QBs, groups every dropback by `(player_id, bin_index)` and aggregates `epa` and `cpoe` into `count`, `avg`, and `var_samp` (sample variance). This produces the raw per-QB, per-leverage-tier means that later get empirical-Bayes shrunk.
+2. **`league_bin_metrics`** — the identical aggregation across all 63,555 qualifying dropbacks, grouped only by `bin_index`. These league-wide bin means/variances are the shrinkage target and prior.
+
+Example — the actual query behind `player_bin_metrics`:
+
+```sql
+SELECT
+    id AS player_id,
+    bin_index,
+    count(epa)      AS n_plays,
+    avg(epa)        AS epa_raw,
+    var_samp(epa)   AS epa_var,
+    count(cpoe)     AS n_cpoe,
+    avg(cpoe)       AS cpoe_raw,
+    var_samp(cpoe)  AS cpoe_var
+FROM df_binned
+WHERE id IN (SELECT unnest(?))   -- curated player_ids, parameterized
+GROUP BY id, bin_index
+ORDER BY id, bin_index
+```
+
+DuckDB's Python API scans the pandas `df_binned` variable in place (its "replacement scan") and hands the result back as a DataFrame, so everything downstream (`shrinkage.py`, `export.py`) is untouched. This is a deliberate, narrow use of SQL: it lives entirely inside the offline batch pipeline, has zero effect on the deployed app (still static JSON, no backend), and was verified by re-running the full pipeline plus `pytest pipeline/tests` — output matches the pandas-computed version to within the 4th decimal place (a floating-point artifact of DuckDB's variance algorithm differing from pandas', not a correctness change).
 
 ## Reproducibility
 
