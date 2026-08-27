@@ -5,7 +5,7 @@
   "season_scope": "2023-2025",
   "total_plays": 1773,
   "baseline_epa": 0.0617,
-  "baseline_cpoe": 2.8487,
+  "baseline_cpoe": 2.8488,
   "bins": [
     {
       "bin_index": 1,
@@ -84,7 +84,7 @@
       "epa_per_play_raw": 0.0661,
       "epa_per_play_shrunk": 0.0617,
       "cpoe_raw": 5.0384,
-      "cpoe_shrunk": 2.8487,
+      "cpoe_shrunk": 2.8488,
       "confidence_interval_epa": [
         -0.0626,
         0.186
@@ -95,7 +95,7 @@
       ],
       "confidence_interval_cpoe": [
         -0.603,
-        6.3004
+        6.3005
       ],
       "confidence_interval_cpoe_raw": [
         0.0534,

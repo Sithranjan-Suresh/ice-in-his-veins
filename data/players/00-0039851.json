@@ -66,7 +66,7 @@
       ],
       "confidence_interval_cpoe_raw": [
         -4.3242,
-        7.5782
+        7.5781
       ],
       "shrink_weight_epa": 0.541,
       "shrink_weight_cpoe": 0.3925,
@@ -98,7 +98,7 @@
         6.6764
       ],
       "confidence_interval_cpoe_raw": [
-        -0.0319,
+        -0.032,
         13.1051
       ],
       "shrink_weight_epa": 0.5263,
@@ -117,7 +117,7 @@
       "epa_per_play_raw": 0.1608,
       "epa_per_play_shrunk": 0.089,
       "cpoe_raw": 7.5805,
-      "cpoe_shrunk": 3.2222,
+      "cpoe_shrunk": 3.2223,
       "confidence_interval_epa": [
         -0.0594,
         0.2373
@@ -150,7 +150,7 @@
       "epa_per_play_raw": 0.22,
       "epa_per_play_shrunk": 0.1236,
       "cpoe_raw": 4.5295,
-      "cpoe_shrunk": 1.2831,
+      "cpoe_shrunk": 1.2832,
       "confidence_interval_epa": [
         -0.0274,
         0.2746

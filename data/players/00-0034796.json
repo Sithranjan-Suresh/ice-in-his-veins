@@ -128,7 +128,7 @@
       ],
       "confidence_interval_cpoe": [
         -2.1947,
-        4.8258
+        4.8259
       ],
       "confidence_interval_cpoe_raw": [
         -3.1587,
@@ -179,7 +179,7 @@
     "metric": "epa",
     "metric_delta": -0.1577,
     "metric_delta_ci": [
-      -0.2919,
+      -0.2918,
       -0.0236
     ]
   }

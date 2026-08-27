@@ -156,7 +156,7 @@
         0.3321
       ],
       "confidence_interval_epa_raw": [
-        0.1456,
+        0.1457,
         0.4649
       ],
       "confidence_interval_cpoe": [
@@ -165,7 +165,7 @@
       ],
       "confidence_interval_cpoe_raw": [
         -1.5716,
-        7.8625
+        7.8624
       ],
       "shrink_weight_epa": 0.6245,
       "shrink_weight_cpoe": 0.5071,
