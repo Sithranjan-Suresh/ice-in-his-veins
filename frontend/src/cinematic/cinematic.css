@@ -108,7 +108,8 @@
 .cinema-section { position: relative; z-index: 2; }
 
 .cinema-stage {
-  position: relative;
+  position: sticky;
+  top: 0;
   height: 100vh;
   overflow: hidden;
   display: flex;
@@ -283,7 +284,6 @@
   max-width: 660px;
 }
 
-/* entrance state — gsap staggers these in on load */
 /* hidden until scroll reveals it (see HeroOrbit's useProgressFrame) — the
    photo alone is the first impression on load */
 .hero-credit > * {
@@ -429,6 +429,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  align-content: center;
   justify-content: center;
   gap: 3vw 4vw;
   padding: 0 8vw;
@@ -479,6 +480,7 @@
   left: 50%;
   width: min(300px, 74vw);
   padding: 20px 24px;
+  background: rgba(8, 15, 27, 0.95); /* panels pass over each other */
   opacity: 0;
   will-change: transform;
 }
@@ -579,10 +581,8 @@
   background:
     linear-gradient(180deg, var(--obsidian) 0%, #081120 14%, #081120 86%, var(--obsidian) 100%);
   padding: 12vh 0 14vh;
-  /* reserve roughly the real dashboard's height from first paint, before
-     its lazy chunk even loads — every pinned act below it computes its
-     scroll position from this element's layout, so minimizing the shift
-     once the real content mounts matters more than getting it exact */
+  /* reserve roughly the final height so the page doesn't jump when the
+     lazy-loaded dashboard mounts */
   min-height: 1500px;
 }
 
@@ -629,8 +629,9 @@
     0 24px 60px rgba(0, 0, 0, 0.4);
 }
 
-.film-dashboard .player-headshot,
-.film-dashboard .player-headshot.placeholder {
+.film-dashboard .chart-tooltip { background: rgba(8, 15, 27, 0.95); }
+
+.film-dashboard .player-headshot {
   border-radius: 2px;
 }
 
@@ -721,7 +722,7 @@
   box-shadow: 0 0 70px rgba(255, 90, 30, 0.12);
 }
 
-.compare-side img {
+.compare-photo {
   width: 88px;
   height: 88px;
   border-radius: 50%;
@@ -796,18 +797,31 @@
   perspective: 900px;
 }
 
-.method-stage { position: absolute; inset: 0; }
+.method-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: calc(var(--bar-h) + 7vh) var(--edge) calc(var(--bar-h) + 4vh);
+}
+
+.method-stage .act-head,
+.method-stage .film-line { position: static; }
+
+.method-stage .film-line { width: auto; }
+
+.method-scatter {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
 
 .method-chips {
-  position: absolute;
   z-index: 3;
-  top: 38vh;
-  left: var(--edge);
-  right: var(--edge);
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  max-width: 980px;
 }
 
 .method-chip {
@@ -834,16 +848,8 @@
   text-shadow: 0 0 18px rgba(103, 232, 249, 0.4);
 }
 
-.method-line {
-  bottom: 21vh;
-}
-
 .method-proof {
-  position: absolute;
   z-index: 3;
-  bottom: calc(var(--bar-h) + 6vh);
-  left: var(--edge);
-  right: var(--edge);
   display: flex;
   align-items: center;
   gap: 22px;
@@ -950,8 +956,31 @@
   .compare-stream { display: none; }
   .compare-side { width: min(320px, 86vw); }
   .pressure-panel { width: min(250px, 78vw); }
-  .method-chips { top: 32vh; }
+  .compare-side { padding: 14px 18px; }
+  .compare-photo { width: 56px; height: 56px; margin-bottom: 6px; }
+  .compare-num { margin: 4px 0; }
+  .compare-stage { gap: 2vh; padding-bottom: calc(var(--bar-h) + 3vh); }
+  .compare-stage .film-line { font-size: 17px; width: 86vw; }
+  .compare-stage .act-head { top: calc(var(--bar-h) + 3vh); }
+  .method-stage { gap: 14px; }
+  .method-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .method-chip { padding: 10px 12px; }
+  .method-chip-label { letter-spacing: 0.12em; }
+  .method-chip-formula { font-size: 12px; }
+  .method-stage .film-line { font-size: 18px; }
+  .method-proof { gap: 14px; padding: 14px 16px; }
   .scroll-hint { right: 50%; translate: 50% 0; }
+}
+
+/* short windows and small phones: trim the two fullest acts so nothing clips */
+@media (max-height: 760px) {
+  .compare-side .compare-photo,
+  .method-stage .film-line { display: none; }
+  .compare-side { padding: 12px 18px; }
+  .compare-num { margin: 4px 0; }
+  .compare-stage { gap: 2vh; padding-bottom: calc(var(--bar-h) + 3vh); }
+  .act-compare .act-head { top: calc(var(--bar-h) + 3vh); }
+  .method-stage { gap: 16px; padding-top: calc(var(--bar-h) + 3vh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -973,4 +1002,11 @@
     transform: none !important;
     visibility: visible !important;
   }
+  .act-pressure .pressure-stage {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 20px;
+    padding: 18vh var(--edge) 0;
+  }
+  .pressure-panel { position: static; filter: none !important; }
 }

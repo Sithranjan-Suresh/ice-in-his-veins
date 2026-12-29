@@ -4,74 +4,74 @@
   "team": "NE",
   "season_scope": "2024-2025",
   "total_plays": 1171,
-  "baseline_epa": 0.0697,
-  "baseline_cpoe": 2.8093,
+  "baseline_epa": 0.0619,
+  "baseline_cpoe": 2.7971,
   "bins": [
     {
       "bin_index": 1,
       "leverage_range": [
         0.0,
-        2.692
+        2.693
       ],
       "n_plays": 248,
       "n_cpoe_plays": 193,
-      "epa_per_play_raw": 0.196,
-      "epa_per_play_shrunk": 0.1002,
+      "epa_per_play_raw": 0.1721,
+      "epa_per_play_shrunk": 0.091,
       "cpoe_raw": 10.6544,
-      "cpoe_shrunk": 4.1792,
+      "cpoe_shrunk": 4.1136,
       "confidence_interval_epa": [
-        -0.0419,
-        0.2423
+        -0.0262,
+        0.2082
       ],
       "confidence_interval_epa_raw": [
-        -0.0003,
-        0.3924
+        0.0102,
+        0.3341
       ],
       "confidence_interval_cpoe": [
-        0.4064,
-        7.952
+        0.3718,
+        7.8554
       ],
       "confidence_interval_cpoe_raw": [
-        4.5187,
-        16.7901
+        4.5188,
+        16.79
       ],
-      "shrink_weight_epa": 0.5236,
-      "shrink_weight_cpoe": 0.3781,
-      "league_avg_epa": -0.005,
-      "league_avg_cpoe": 0.2426
+      "shrink_weight_epa": 0.5237,
+      "shrink_weight_cpoe": 0.3719,
+      "league_avg_epa": 0.0018,
+      "league_avg_cpoe": 0.2404
     },
     {
       "bin_index": 2,
       "leverage_range": [
-        2.692,
+        2.693,
         3.625
       ],
       "n_plays": 255,
       "n_cpoe_plays": 201,
-      "epa_per_play_raw": 0.0592,
-      "epa_per_play_shrunk": 0.0554,
+      "epa_per_play_raw": 0.0647,
+      "epa_per_play_shrunk": 0.0567,
       "cpoe_raw": 1.627,
       "cpoe_shrunk": 1.3614,
       "confidence_interval_epa": [
-        -0.084,
-        0.1949
+        -0.0579,
+        0.1712
       ],
       "confidence_interval_epa_raw": [
-        -0.1304,
-        0.2488
+        -0.0905,
+        0.2198
       ],
       "confidence_interval_cpoe": [
-        -2.3673,
-        5.09
+        -2.3375,
+        5.0602
       ],
       "confidence_interval_cpoe_raw": [
-        -4.3242,
-        7.5781
+        -4.3245,
+        7.5784
       ],
-      "shrink_weight_epa": 0.541,
-      "shrink_weight_cpoe": 0.3925,
-      "league_avg_epa": 0.051,
-      "league_avg_cpoe": 1.1898
+      "shrink_weight_epa": 0.5451,
+      "shrink_weight_cpoe": 0.3863,
+      "league_avg_epa": 0.0471,
+      "league_avg_cpoe": 1.1942
     },
     {
       "bin_index": 3,
@@ -81,106 +81,107 @@
       ],
       "n_plays": 225,
       "n_cpoe_plays": 163,
-      "epa_per_play_raw": 0.0837,
-      "epa_per_play_shrunk": 0.0697,
+      "epa_per_play_raw": 0.0712,
+      "epa_per_play_shrunk": 0.0619,
       "cpoe_raw": 6.5366,
-      "cpoe_shrunk": 2.8093,
+      "cpoe_shrunk": 2.7971,
       "confidence_interval_epa": [
-        -0.072,
-        0.2113
+        -0.0539,
+        0.1776
       ],
       "confidence_interval_epa_raw": [
-        -0.1116,
-        0.279
+        -0.087,
+        0.2294
       ],
       "confidence_interval_cpoe": [
-        -1.0578,
-        6.6764
+        -1.0368,
+        6.631
       ],
       "confidence_interval_cpoe_raw": [
-        -0.032,
-        13.1051
+        -0.0326,
+        13.1057
       ],
-      "shrink_weight_epa": 0.5263,
-      "shrink_weight_cpoe": 0.3466,
-      "league_avg_epa": 0.054,
-      "league_avg_cpoe": 0.8321
+      "shrink_weight_epa": 0.5353,
+      "shrink_weight_cpoe": 0.3406,
+      "league_avg_epa": 0.0512,
+      "league_avg_cpoe": 0.8654
     },
     {
       "bin_index": 4,
       "leverage_range": [
         4.223,
-        5.042
+        5.041
       ],
       "n_plays": 234,
       "n_cpoe_plays": 184,
-      "epa_per_play_raw": 0.1608,
-      "epa_per_play_shrunk": 0.089,
+      "epa_per_play_raw": 0.1124,
+      "epa_per_play_shrunk": 0.0653,
       "cpoe_raw": 7.5805,
-      "cpoe_shrunk": 3.2223,
+      "cpoe_shrunk": 3.157,
       "confidence_interval_epa": [
-        -0.0594,
-        0.2373
+        -0.0562,
+        0.1868
       ],
       "confidence_interval_epa_raw": [
-        -0.0532,
-        0.3749
+        -0.0615,
+        0.2862
       ],
       "confidence_interval_cpoe": [
-        -0.5914,
-        7.0359
+        -0.6253,
+        6.9392
       ],
       "confidence_interval_cpoe_raw": [
-        1.2642,
-        13.8968
+        1.2616,
+        13.8994
       ],
-      "shrink_weight_epa": 0.4805,
-      "shrink_weight_cpoe": 0.3645,
-      "league_avg_epa": 0.0225,
-      "league_avg_cpoe": 0.722
+      "shrink_weight_epa": 0.4882,
+      "shrink_weight_cpoe": 0.3583,
+      "league_avg_epa": 0.0203,
+      "league_avg_cpoe": 0.6873
     },
     {
       "bin_index": 5,
       "leverage_range": [
-        5.042,
+        5.041,
         10.0
       ],
       "n_plays": 209,
       "n_cpoe_plays": 166,
-      "epa_per_play_raw": 0.22,
-      "epa_per_play_shrunk": 0.1236,
+      "epa_per_play_raw": 0.17,
+      "epa_per_play_shrunk": 0.0954,
       "cpoe_raw": 4.5295,
-      "cpoe_shrunk": 1.2832,
+      "cpoe_shrunk": 1.2527,
       "confidence_interval_epa": [
-        -0.0274,
-        0.2746
+        -0.0294,
+        0.2201
       ],
       "confidence_interval_epa_raw": [
-        -0.0022,
-        0.4423
+        -0.0139,
+        0.354
       ],
       "confidence_interval_cpoe": [
-        -2.6182,
-        5.1845
+        -2.6139,
+        5.1193
       ],
       "confidence_interval_cpoe_raw": [
-        -2.2113,
-        11.2703
+        -2.2081,
+        11.2671
       ],
-      "shrink_weight_epa": 0.4618,
-      "shrink_weight_cpoe": 0.335,
-      "league_avg_epa": 0.0409,
-      "league_avg_cpoe": -0.352
+      "shrink_weight_epa": 0.4601,
+      "shrink_weight_cpoe": 0.3293,
+      "league_avg_epa": 0.0317,
+      "league_avg_cpoe": -0.3564
     }
   ],
   "actionable_insight": {
-    "sentence": "Dial up the pressure late: in leverage tier 5 of 5, Drake Maye's completion percentage over expected falls 1.5 percentage points below his own mid-leverage baseline.",
+    "sentence": "In leverage tier 5 of 5, Drake Maye's completion percentage over expected drops 1.5 percentage points below his tier 3 baseline. The 95% interval includes zero, so this could be noise. Don't change a game plan over it.",
     "trigger_bin_index": 5,
     "metric": "cpoe",
-    "metric_delta": -1.5261,
+    "metric_delta": -1.5444,
     "metric_delta_ci": [
-      -5.4275,
-      2.3752
-    ]
+      -6.9895,
+      3.9008
+    ],
+    "clear": false
   }
 }

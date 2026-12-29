@@ -19,10 +19,12 @@ export default function MainDashboard({ onBackToHero }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (error) return;
     loadIndex().then(setIndex).catch((e) => setError(e.message));
-  }, []);
+  }, [error]);
 
   useEffect(() => {
+    if (error) return;
     selected.forEach((pid) => {
       if (!playerData[pid]) {
         loadPlayer(pid)
@@ -30,7 +32,7 @@ export default function MainDashboard({ onBackToHero }) {
           .catch((e) => setError(e.message));
       }
     });
-  }, [selected, playerData]);
+  }, [selected, playerData, error]);
 
   const toggle = (pid) =>
     setSelected((prev) =>
@@ -40,7 +42,12 @@ export default function MainDashboard({ onBackToHero }) {
   const players = selected.map((pid) => playerData[pid]).filter(Boolean);
 
   if (error) {
-    return <div className="dash-error">Failed to load data: {error}</div>;
+    return (
+      <div className="dash-error">
+        <p>Couldn't load the data: {error}</p>
+        <button className="film-cta" onClick={() => setError(null)}>Try again</button>
+      </div>
+    );
   }
 
   return (
@@ -49,8 +56,8 @@ export default function MainDashboard({ onBackToHero }) {
         <button className="back-link" onClick={onBackToHero}>↑ Back to the top</button>
         <h2>Pressure Fingerprints</h2>
         <p className="dash-sub">
-          Pick up to three quarterbacks. Curves show performance per leverage
-          tier; shaded bands are 95% confidence intervals.
+          Pick up to three quarterbacks. Each curve shows performance by leverage
+          tier. The shaded bands are 95% confidence intervals.
         </p>
       </header>
 

@@ -1,0 +1,3 @@
+# Only for `python pipeline/run_pipeline.py --refresh`.
+-r requirements.txt
+nfl_data_py==0.3.2

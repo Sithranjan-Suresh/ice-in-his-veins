@@ -134,7 +134,7 @@ function Stage({ progressRef, active }) {
         ))}
       </div>
       <p className="film-line" ref={lineRef}>
-        The veins don't lie. <em>The data is already in there.</em>
+        2023 to 2025 dropbacks, <em>each one scored for pressure.</em>
       </p>
     </div>
   );

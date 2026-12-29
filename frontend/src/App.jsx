@@ -1,12 +1,10 @@
-// The film. One continuous scroll: four pinned cinematic acts carry the
-// story, the full interactive dashboard (every original feature intact) is
-// the analytical heart, and two more acts close the argument. Each act's
-// visuals come from the cinematic manifest — generated Seedance sequences
-// when present, procedural ice otherwise.
+// The film. One continuous scroll: four pinned cinematic acts come
+// first, then the interactive dashboard, then two more acts and the finale.
+// Each act can take a clip or frame sequence from the cinematic manifest and
+// draws its own visuals when there isn't one.
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import useSmoothScroll from "./cinematic/useSmoothScroll";
 import useDashboardReveal from "./cinematic/useDashboardReveal";
-import useScrollTriggerRefresh from "./cinematic/useScrollTriggerRefresh";
 import { loadManifest } from "./cinematic/manifest";
 import IceParticles from "./cinematic/IceParticles";
 import BroadcastFrame from "./cinematic/BroadcastFrame";
@@ -30,7 +28,6 @@ export default function App() {
   const [manifest, setManifest] = useState(null);
 
   useDashboardReveal(dashWrapRef, !!manifest);
-  useScrollTriggerRefresh(dashWrapRef);
 
   useEffect(() => {
     loadManifest().then(setManifest);
@@ -38,7 +35,7 @@ export default function App() {
 
   const scrollTo = (target) => {
     if (lenisRef.current) lenisRef.current.scrollTo(target, { duration: 1.6 });
-    else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+    else document.querySelector(target)?.scrollIntoView();
   };
 
   if (!manifest) return <div className="film" />;

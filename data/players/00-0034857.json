@@ -3,75 +3,75 @@
   "player_name": "Josh Allen",
   "team": "BUF",
   "season_scope": "2023-2025",
-  "total_plays": 1993,
-  "baseline_epa": 0.063,
-  "baseline_cpoe": 2.1369,
+  "total_plays": 1992,
+  "baseline_epa": 0.0552,
+  "baseline_cpoe": 2.1364,
   "bins": [
     {
       "bin_index": 1,
       "leverage_range": [
         0.0,
-        2.692
+        2.693
       ],
       "n_plays": 312,
       "n_cpoe_plays": 258,
-      "epa_per_play_raw": 0.3953,
-      "epa_per_play_shrunk": 0.2273,
+      "epa_per_play_raw": 0.3241,
+      "epa_per_play_shrunk": 0.1888,
       "cpoe_raw": 4.0303,
-      "cpoe_shrunk": 1.9408,
+      "cpoe_shrunk": 1.9149,
       "confidence_interval_epa": [
-        0.0939,
-        0.3606
+        0.0788,
+        0.2988
       ],
       "confidence_interval_epa_raw": [
-        0.2202,
-        0.5703
+        0.1797,
+        0.4685
       ],
       "confidence_interval_cpoe": [
         -1.6125,
-        5.4941
+        5.4423
       ],
       "confidence_interval_cpoe_raw": [
-        -1.2765,
-        9.3371
+        -1.2764,
+        9.337
       ],
-      "shrink_weight_epa": 0.5803,
-      "shrink_weight_cpoe": 0.4483,
-      "league_avg_epa": -0.005,
-      "league_avg_cpoe": 0.2426
+      "shrink_weight_epa": 0.5804,
+      "shrink_weight_cpoe": 0.4418,
+      "league_avg_epa": 0.0018,
+      "league_avg_cpoe": 0.2404
     },
     {
       "bin_index": 2,
       "leverage_range": [
-        2.692,
+        2.693,
         3.625
       ],
-      "n_plays": 499,
+      "n_plays": 498,
       "n_cpoe_plays": 422,
-      "epa_per_play_raw": 0.1621,
-      "epa_per_play_shrunk": 0.1285,
+      "epa_per_play_raw": 0.1392,
+      "epa_per_play_shrunk": 0.1116,
       "cpoe_raw": 3.4836,
-      "cpoe_shrunk": 2.5103,
+      "cpoe_shrunk": 2.4974,
       "confidence_interval_epa": [
-        0.0153,
-        0.2417
+        0.0187,
+        0.2045
       ],
       "confidence_interval_epa_raw": [
-        0.0266,
-        0.2977
+        0.0282,
+        0.2502
       ],
       "confidence_interval_cpoe": [
-        -0.606,
-        5.6266
+        -0.6015,
+        5.5963
       ],
       "confidence_interval_cpoe_raw": [
-        -0.6236,
-        7.5908
+        -0.6237,
+        7.591
       ],
-      "shrink_weight_epa": 0.6975,
-      "shrink_weight_cpoe": 0.5757,
-      "league_avg_epa": 0.051,
-      "league_avg_cpoe": 1.1898
+      "shrink_weight_epa": 0.7006,
+      "shrink_weight_cpoe": 0.5692,
+      "league_avg_epa": 0.0471,
+      "league_avg_cpoe": 1.1942
     },
     {
       "bin_index": 3,
@@ -81,106 +81,107 @@
       ],
       "n_plays": 373,
       "n_cpoe_plays": 314,
-      "epa_per_play_raw": 0.0678,
-      "epa_per_play_shrunk": 0.063,
+      "epa_per_play_raw": 0.0574,
+      "epa_per_play_shrunk": 0.0552,
       "cpoe_raw": 3.4138,
-      "cpoe_shrunk": 2.1369,
+      "cpoe_shrunk": 2.1364,
       "confidence_interval_epa": [
-        -0.0592,
-        0.1851
+        -0.0443,
+        0.1548
       ],
       "confidence_interval_epa_raw": [
-        -0.0839,
-        0.2195
+        -0.0655,
+        0.1803
       ],
       "confidence_interval_cpoe": [
-        -1.2276,
-        5.5014
+        -1.2062,
+        5.4791
       ],
       "confidence_interval_cpoe_raw": [
-        -1.3188,
-        8.1463
+        -1.3193,
+        8.1468
       ],
-      "shrink_weight_epa": 0.6481,
-      "shrink_weight_cpoe": 0.5054,
-      "league_avg_epa": 0.054,
-      "league_avg_cpoe": 0.8321
+      "shrink_weight_epa": 0.6564,
+      "shrink_weight_cpoe": 0.4988,
+      "league_avg_epa": 0.0512,
+      "league_avg_cpoe": 0.8654
     },
     {
       "bin_index": 4,
       "leverage_range": [
         4.223,
-        5.042
+        5.041
       ],
       "n_plays": 404,
       "n_cpoe_plays": 334,
-      "epa_per_play_raw": 0.1703,
-      "epa_per_play_shrunk": 0.1134,
+      "epa_per_play_raw": 0.1332,
+      "epa_per_play_shrunk": 0.0905,
       "cpoe_raw": 3.6269,
-      "cpoe_shrunk": 2.2039,
+      "cpoe_shrunk": 2.1669,
       "confidence_interval_epa": [
-        -0.0144,
-        0.2411
+        -0.0138,
+        0.1949
       ],
       "confidence_interval_epa_raw": [
-        0.0074,
-        0.3332
+        0.0009,
+        0.2655
       ],
       "confidence_interval_cpoe": [
-        -1.1445,
-        5.5523
+        -1.1605,
+        5.4943
       ],
       "confidence_interval_cpoe_raw": [
-        -1.0612,
-        8.315
+        -1.0631,
+        8.317
       ],
-      "shrink_weight_epa": 0.6149,
-      "shrink_weight_cpoe": 0.5101,
-      "league_avg_epa": 0.0225,
-      "league_avg_cpoe": 0.722
+      "shrink_weight_epa": 0.6222,
+      "shrink_weight_cpoe": 0.5033,
+      "league_avg_epa": 0.0203,
+      "league_avg_cpoe": 0.6873
     },
     {
       "bin_index": 5,
       "leverage_range": [
-        5.042,
+        5.041,
         10.0
       ],
       "n_plays": 405,
       "n_cpoe_plays": 339,
-      "epa_per_play_raw": 0.3053,
-      "epa_per_play_shrunk": 0.206,
+      "epa_per_play_raw": 0.2719,
+      "epa_per_play_shrunk": 0.1813,
       "cpoe_raw": 3.1454,
-      "cpoe_shrunk": 1.4214,
+      "cpoe_shrunk": 1.397,
       "confidence_interval_epa": [
-        0.0799,
-        0.3321
+        0.077,
+        0.2856
       ],
       "confidence_interval_epa_raw": [
-        0.1457,
-        0.4649
+        0.1397,
+        0.404
       ],
       "confidence_interval_cpoe": [
-        -1.9375,
-        4.7803
+        -1.9392,
+        4.7332
       ],
       "confidence_interval_cpoe_raw": [
-        -1.5716,
-        7.8624
+        -1.5693,
+        7.8602
       ],
-      "shrink_weight_epa": 0.6245,
-      "shrink_weight_cpoe": 0.5071,
-      "league_avg_epa": 0.0409,
-      "league_avg_cpoe": -0.352
+      "shrink_weight_epa": 0.6228,
+      "shrink_weight_cpoe": 0.5007,
+      "league_avg_epa": 0.0317,
+      "league_avg_cpoe": -0.3564
     }
   ],
   "actionable_insight": {
-    "sentence": "Don't bet on Josh Allen blinking: in leverage tier 5 of 5, his EPA per play rises 0.14 points above his own mid-leverage baseline.",
+    "sentence": "In leverage tier 5 of 5, Josh Allen's EPA per play rises 0.13 points above his tier 3 baseline. The 95% interval includes zero, so this could be noise. Don't change a game plan over it.",
     "trigger_bin_index": 5,
     "metric": "epa",
-    "metric_delta": 0.143,
+    "metric_delta": 0.126,
     "metric_delta_ci": [
-      0.0169,
-      0.2692
-    ]
+      -0.0181,
+      0.2702
+    ],
+    "clear": false
   }
 }

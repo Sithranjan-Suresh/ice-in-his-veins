@@ -6,7 +6,7 @@
 // the film with zero code changes.
 
 const DEFAULT_MANIFEST = {
-  heroImage: "/cinematic/hero.jpg",
+  heroImage: "/cinematic/hero.webp",
   slots: {
     hero_orbit: { type: "none" },
     veins: { type: "none" },

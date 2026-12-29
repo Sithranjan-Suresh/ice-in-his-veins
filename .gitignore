@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-# Pipeline local cache (raw play-by-play, not committed)
+# Old pipeline cache location
 pipeline/cache/
 
 # Node

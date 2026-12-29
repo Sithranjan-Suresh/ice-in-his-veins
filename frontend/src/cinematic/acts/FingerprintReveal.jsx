@@ -187,8 +187,8 @@ function Stage({ progressRef, active, player }) {
         <h2 className="act-name">The pressure <em>fingerprint</em></h2>
       </header>
       <p className="film-line fingerprint-caption" ref={captionRef}>
-        {player ? `${player.player_name}'s actual curve — EPA per play across five
-        leverage tiers, confidence band and all.` : ""}
+        {player ? `${player.player_name}'s real EPA per play across the five leverage
+        tiers, with its 95% confidence band.` : ""}
       </p>
     </div>
   );

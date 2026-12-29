@@ -13,13 +13,14 @@ function Stage({ progressRef, active, league }) {
   const titleRef = useRef(null);
 
   useProgressFrame(progressRef, active, (p) => {
+    const narrow = window.innerWidth <= 720; // phones orbit vertically instead
     const enter = easeOut(seg(p, 0, 0.35));
     panelRefs.current.forEach((el, i) => {
       if (!el) return;
       const phase = p * Math.PI * 2 * 0.5 + (i * Math.PI * 2) / 6;
-      const x = Math.sin(phase) * 26;              // vw offset
+      const x = Math.sin(phase) * (narrow ? 8 : 28); // vw offset
       const z = Math.cos(phase);                   // -1 (far) .. 1 (near)
-      const y = Math.sin(phase * 1.7 + i) * 6;
+      const y = narrow ? Math.sin(phase) * 22 : Math.sin(phase * 1.7 + i) * 6;
       el.style.opacity = enter * (0.45 + 0.55 * (z + 1) / 2);
       el.style.transform =
         `translate(-50%, -50%) translate3d(${x}vw, ${y}vh, 0) ` +

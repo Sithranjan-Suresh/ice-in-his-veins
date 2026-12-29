@@ -8,11 +8,12 @@ Writes:
 import json
 from pathlib import Path
 
-import nfl_data_py as nfl
 import pandas as pd
 
 from ingest import SEASONS
-from insights import BASELINE_BIN, generate_insight
+from insights import (
+    BASELINE_BIN, HIGH_LEVERAGE_BINS, baseline_delta, delta_ci, excludes_zero, generate_insight,
+)
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 Z = 1.96
@@ -49,17 +50,28 @@ def _bin_payload(row, edges: list[float], league_by_bin: pd.DataFrame) -> dict:
     }
 
 
-def _headshots(player_ids: list[str]) -> dict[str, str]:
+def _headshots(player_ids: list[str], refresh: bool) -> dict[str, str]:
+    """Headshot URLs from the committed index, or from nflverse on a refresh."""
+    index_path = DATA_DIR / "players_index.json"
+    if index_path.exists() and not refresh:
+        known = {p["player_id"]: p["headshot_url"] for p in json.loads(index_path.read_text())}
+        if all(pid in known for pid in player_ids):
+            return known
+
+    import nfl_data_py as nfl
+
     rosters = nfl.import_seasonal_rosters([max(SEASONS)])
     sub = rosters[rosters["player_id"].isin(player_ids)]
     return dict(zip(sub["player_id"], sub["headshot_url"].fillna("")))
 
 
-def export_all(df_binned, edges, league, shrunk, curated: dict[str, str]) -> None:
+def export_all(
+    df_binned, edges, league, shrunk, curated: dict[str, str], refresh_headshots: bool = False
+) -> None:
     players_dir = DATA_DIR / "players"
     players_dir.mkdir(parents=True, exist_ok=True)
     league_by_bin = league.set_index("bin_index")
-    headshots = _headshots(list(curated))
+    headshots = _headshots(list(curated), refresh_headshots)
 
     # league baseline
     league_payload = {
@@ -96,9 +108,7 @@ def export_all(df_binned, edges, league, shrunk, curated: dict[str, str]) -> Non
             "baseline_epa": round(float(base["epa_shrunk"]), 4),
             "baseline_cpoe": round(float(base["cpoe_shrunk"]), 4),
             "bins": [_bin_payload(row, edges, league_by_bin) for _, row in rows.iterrows()],
-            "actionable_insight": generate_insight(
-                rows, pname, float(base["epa_shrunk"]), float(base["cpoe_shrunk"])
-            ),
+            "actionable_insight": generate_insight(rows, pname),
         }
         (players_dir / f"{pid}.json").write_text(json.dumps(payload, indent=2))
         index.append(
@@ -117,11 +127,8 @@ def export_all(df_binned, edges, league, shrunk, curated: dict[str, str]) -> Non
 
 
 def _export_shrinkage_proof(shrunk: pd.DataFrame, curated: dict[str, str]) -> None:
-    """The empirical case for shrinkage: at the coldest bin (5, the smallest
-    samples), how much does honest correction compress the apparent spread
-    between QBs versus the raw, naive numbers a traditional "clutch" stat
-    would report? This is the old-stat-vs-new-metric proof, computed from
-    the same numbers already shown in the app — not a separate claim.
+    """How much the CPOE gap between these QBs shrinks in tier 5 once each
+    average is corrected for its sample size. Uses the same numbers as the app.
     """
     rows = shrunk[shrunk["bin_index"] == 5]
     entries = [
@@ -147,12 +154,10 @@ def _export_shrinkage_proof(shrunk: pd.DataFrame, curated: dict[str, str]) -> No
         "shrunk_spread": round(shrunk_spread, 4),
         "overstatement_ratio": overstatement,
         "sentence": (
-            f"At the coldest leverage tier, the naive numbers a traditional "
-            f"“clutch” stat would report span {raw_spread:.1f} points of CPOE "
-            f"between the best and worst QB in this list. Once each number is "
-            f"honestly corrected for its own sample size, that spread shrinks to "
-            f"{shrunk_spread:.1f} points — the raw stat overstates real separation "
-            f"by about {overstatement:.1f}×."
+            f"In leverage tier 5, the raw CPOE gap between the best and worst of "
+            f"these {len(entries)} QBs is {raw_spread:.1f} points. Correcting for sample size "
+            f"cuts it to {shrunk_spread:.1f}, so the raw gap is {overstatement} times "
+            f"the corrected one."
         ),
     }
     (DATA_DIR / "shrinkage_proof.json").write_text(json.dumps(payload, indent=2))
@@ -165,31 +170,34 @@ def _export_headline(shrunk: pd.DataFrame, curated: dict[str, str]) -> None:
     their own median-leverage baseline in the top two leverage bins; the
     headline pairs the max positive delta with the max negative delta.
     """
-    from insights import BASELINE_BIN, HIGH_LEVERAGE_BINS
-
     deltas = []
     for pid, pname in curated.items():
         rows = shrunk[shrunk["player_id"] == pid]
-        baseline = float(rows[rows["bin_index"] == BASELINE_BIN]["epa_shrunk"].iloc[0])
         for b in HIGH_LEVERAGE_BINS:
-            row = rows[rows["bin_index"] == b].iloc[0]
+            delta, se = baseline_delta(rows, "epa", b)
             deltas.append(
                 {
                     "player_id": pid,
                     "player_name": pname,
                     "bin_index": b,
-                    "epa_delta": round(float(row["epa_shrunk"]) - baseline, 4),
+                    "epa_delta": round(delta, 4),
+                    "epa_delta_ci": delta_ci(delta, se),
                 }
             )
     riser = max(deltas, key=lambda d: d["epa_delta"])
     faller = min(deltas, key=lambda d: d["epa_delta"])
+    n_clear = sum(excludes_zero(d["epa_delta_ci"]) for d in (riser, faller))
+    caveat = {
+        0: "Both 95% intervals include zero, so neither shift is proven yet.",
+        1: "Only one of the two 95% intervals excludes zero.",
+        2: "Both 95% intervals exclude zero.",
+    }[n_clear]
     sentence = (
-        f"When the game is on the line, {riser['player_name']} gains "
-        f"+{riser['epa_delta']:.2f} EPA per play over his usual self — "
-        f"while {faller['player_name']} loses {abs(faller['epa_delta']):.2f}. "
-        f"Clutch isn't a vibe. It's a fingerprint."
+        f"{riser['player_name']} gains {riser['epa_delta']:.2f} EPA per play over his own "
+        f"baseline in leverage tier {riser['bin_index']}. {faller['player_name']} loses "
+        f"{abs(faller['epa_delta']):.2f} in tier {faller['bin_index']}."
     )
-    payload = {"sentence": sentence, "riser": riser, "faller": faller}
+    payload = {"sentence": sentence, "caveat": caveat, "riser": riser, "faller": faller}
     (DATA_DIR / "headline.json").write_text(json.dumps(payload, indent=2))
 
 

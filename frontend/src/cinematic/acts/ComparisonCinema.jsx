@@ -1,11 +1,14 @@
-// Act V — TWO FINGERPRINTS, ONE MOMENT. The headline riser and faller face
-// off as holographic silhouettes while their real high-leverage deltas count
-// up. A particle stream crosses between them. The interactive comparison
-// lives in the dashboard above; this act is its cinematic argument.
+// Act V: the headline riser and faller side by side while their high-leverage
+// deltas count up. Each card names its own tier, because the two shifts don't
+// have to come from the same one.
 import { useEffect, useRef, useState } from "react";
 import CinemaSection from "../CinemaSection";
 import useProgressFrame, { seg, easeOut } from "../useProgressFrame";
+import Headshot from "../../components/Headshot";
 import { loadHeadline, loadIndex } from "../../lib/data";
+
+const signed = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`;
+const ciText = ({ epa_delta_ci: [lo, hi] }) => `95% CI ${signed(lo)} to ${signed(hi)}`;
 
 function Stage({ progressRef, active, duel }) {
   const headRef = useRef(null);
@@ -58,28 +61,28 @@ function Stage({ progressRef, active, duel }) {
   return (
     <div className="compare-stage">
       <header className="act-head" ref={headRef}>
-        <p className="act-tier cold">L5 · ICE COLD</p>
+        <p className="act-tier cold">L4 AND L5 · HIGH LEVERAGE</p>
         <h2 className="act-name">Ice vs. <em className="hot">heat</em></h2>
       </header>
       <div className="compare-duel">
         <div className="compare-side rises" ref={leftRef}>
-          {duel.riser.headshot_url && <img src={duel.riser.headshot_url} alt="" />}
+          <Headshot player={duel.riser} className="compare-photo" />
           <h3>{duel.riser.player_name}</h3>
           <p className="compare-num mono good" ref={leftNumRef}>+0.00</p>
-          <p className="compare-caption">EPA/play above his baseline<br />when it's coldest</p>
+          <p className="compare-caption">EPA/play above his baseline<br />in leverage tier {duel.riser.bin_index}<br />{ciText(duel.riser)}</p>
         </div>
         <div className="compare-vs" ref={vsRef}>
           <span>VS</span>
         </div>
         <div className="compare-side falls" ref={rightRef}>
-          {duel.faller.headshot_url && <img src={duel.faller.headshot_url} alt="" />}
+          <Headshot player={duel.faller} className="compare-photo" />
           <h3>{duel.faller.player_name}</h3>
           <p className="compare-num mono bad" ref={rightNumRef}>−0.00</p>
-          <p className="compare-caption">EPA/play below his baseline<br />when it's coldest</p>
+          <p className="compare-caption">EPA/play below his baseline<br />in leverage tier {duel.faller.bin_index}<br />{ciText(duel.faller)}</p>
         </div>
         <div className="compare-stream" ref={streamRef} aria-hidden="true" />
       </div>
-      <p className="film-line">Same league. Same moments. Opposite fingerprints.</p>
+      <p className="film-line">{duel.caveat}</p>
     </div>
   );
 }
@@ -92,6 +95,7 @@ export default function ComparisonCinema({ asset }) {
       .then(([headline, index]) => {
         const byId = Object.fromEntries(index.map((p) => [p.player_id, p]));
         setDuel({
+          caveat: headline.caveat,
           riser: { ...headline.riser, ...byId[headline.riser.player_id] },
           faller: { ...headline.faller, ...byId[headline.faller.player_id] },
         });

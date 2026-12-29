@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import CinemaSection from "../CinemaSection";
 import useProgressFrame, { seg, easeOut } from "../useProgressFrame";
 import { loadHeadline, loadIndex } from "../../lib/data";
+import Headshot from "../../components/Headshot";
 import { LeverageGauge } from "../../components/HeroScreen";
 
 const FLAGSHIP_ID = "00-0039918"; // Caleb Williams
@@ -54,7 +55,7 @@ function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEn
           {imgOk && heroImage ? (
             <img
               src={heroImage}
-              alt="Caleb Williams taps his forearm — the ice-in-his-veins celebration"
+              alt="Caleb Williams taps his forearm, the ice-in-his-veins celebration"
               className="hero-photo"
               ref={photoRef}
               onError={() => setImgOk(false)}
@@ -77,9 +78,9 @@ function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEn
         </h1>
         <div className="hero-poster-headline" ref={headlineRef}>
           {headline ? (
-            <p>{headline.sentence}</p>
+            <p>{headline.sentence} {headline.caveat}</p>
           ) : (
-            <p className="film-loading">Computing leverage…</p>
+            <p className="film-loading">Loading…</p>
           )}
         </div>
         <div className="hero-poster-lower" ref={lowerRef}>
@@ -88,9 +89,7 @@ function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEn
           </button>
           {flagship && (
             <button className="film-flagship" onClick={onEnter}>
-              {flagship.headshot_url && (
-                <img src={flagship.headshot_url} alt="" className="film-flagship-headshot" />
-              )}
+              <Headshot player={flagship} className="film-flagship-headshot" />
               <span>
                 <span className="film-flagship-label">Flagship fingerprint</span>
                 <span className="film-flagship-name">

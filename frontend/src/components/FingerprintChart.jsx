@@ -10,8 +10,23 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import { useEffect, useState } from "react";
 import { BIN_LABELS, METRICS, PLAYER_COLORS, binFields } from "../lib/format";
 import "./FingerprintChart.css";
+
+// tier names don't fit under the axis on a phone
+const NARROW = "(max-width: 720px)";
+
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW);
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return narrow;
+}
 
 function buildRows(players, metric, shrunk) {
   const fields = binFields(metric, shrunk);
@@ -54,13 +69,16 @@ function ChartTooltip({ active, payload, label, players, metric }) {
 }
 
 export default function FingerprintChart({ players, metric, shrunk }) {
+  const narrow = useNarrow();
+
   if (players.length === 0) {
     return <div className="chart-empty">Select a quarterback to draw their Pressure Fingerprint.</div>;
   }
 
   const rows = buildRows(players, metric, shrunk);
   const single = players.length === 1 ? players[0] : null;
-  const baseline = single ? (metric === "epa" ? single.baseline_epa : single.baseline_cpoe) : null;
+  // the player's own tier 3 average, raw or corrected to match the curve
+  const baseline = single ? (single.bins[2][binFields(metric, shrunk).value]) : null;
 
   // US-4: state the gap at maximum leverage as text, not just visually.
   let gapText = null;
@@ -78,9 +96,9 @@ export default function FingerprintChart({ players, metric, shrunk }) {
   return (
     <div className="chart-wrap">
       <ResponsiveContainer width="100%" height={380}>
-        <ComposedChart data={rows} margin={{ top: 12, right: 24, bottom: 4, left: 0 }}>
+        <ComposedChart data={rows} margin={{ top: 12, right: 44, bottom: 4, left: 0 }}>
           <CartesianGrid stroke="rgba(103, 232, 249, 0.08)" vertical={false} />
-          <XAxis dataKey="bin" tick={{ fill: "#8fa8c7", fontSize: 11, fontFamily: "var(--font-mono)" }} tickLine={false} axisLine={{ stroke: "rgba(103, 232, 249, 0.16)" }} />
+          <XAxis dataKey="bin" interval={0} tickFormatter={(v) => (narrow ? `T${v[0]}` : v)} tick={{ fill: "#8fa8c7", fontSize: 11, fontFamily: "var(--font-mono)" }} tickLine={false} axisLine={{ stroke: "rgba(103, 232, 249, 0.16)" }} />
           <YAxis
             tick={{ fill: "#8fa8c7", fontSize: 11, fontFamily: "var(--font-mono)" }}
             tickLine={false}

@@ -10,7 +10,7 @@ import pandas as pd
 MIN_TOTAL_DROPBACKS = 800
 MIN_BIN_PLAYS = 40
 
-# nflverse GSIS ids — marquee six plus two high-volume additions (Hurts, Stroud)
+# nflverse GSIS ids: the original six plus Hurts, Stroud and Maye
 CURATED_QBS = {
     "00-0033873": "Patrick Mahomes",
     "00-0036442": "Joe Burrow",

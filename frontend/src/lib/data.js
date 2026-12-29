@@ -27,7 +27,9 @@ export function loadShrinkageProof() {
 
 export async function loadPlayer(playerId) {
   if (!playerCache.has(playerId)) {
-    playerCache.set(playerId, fetchJson(`/data/players/${playerId}.json`));
+    const request = fetchJson(`/data/players/${playerId}.json`);
+    playerCache.set(playerId, request);
+    request.catch(() => playerCache.delete(playerId)); // so a retry refetches
   }
   return playerCache.get(playerId);
 }

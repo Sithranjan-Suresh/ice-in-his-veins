@@ -1,14 +1,10 @@
-// Act VII — the closing impression. The headline stat returns, huge and
-// unhurried, then the thesis line the whole film argues for.
+// Act VII: the headline finding again, then the closing line.
 import { useEffect, useRef, useState } from "react";
 import { loadHeadline } from "../../lib/data";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Finale({ onExplore }) {
   const [headline, setHeadline] = useState(null);
+  const [seen, setSeen] = useState(false);
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -16,34 +12,34 @@ export default function Finale({ onExplore }) {
   }, []);
 
   useEffect(() => {
-    if (!headline) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.from(".finale-reveal", {
-        opacity: 0,
-        y: 42,
-        duration: 1.1,
-        ease: "power3.out",
-        stagger: 0.18,
-        scrollTrigger: { trigger: rootRef.current, start: "top 65%" },
-      });
-    }, rootRef);
-    return () => ctx.revert();
-  }, [headline]);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setSeen(true);
+        io.disconnect();
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
+
+  const reveal = `film-reveal${seen ? " is-in" : ""}`;
 
   return (
     <section className="finale" ref={rootRef} id="finale">
-      <p className="film-kicker finale-reveal">the closing argument</p>
-      {headline && <p className="finale-headline finale-reveal">{headline.sentence}</p>}
-      <h2 className="finale-thesis finale-reveal">
-        PRESSURE ISN'T A NARRATIVE.<br />
-        <span className="film-title-veins">IT'S MEASURABLE.</span>
+      <p className={`film-kicker ${reveal}`}>the closing argument</p>
+      {headline && <p className={`finale-headline ${reveal}`}>{headline.sentence} {headline.caveat}</p>}
+      <h2 className={`finale-thesis ${reveal}`}>
+        PRESSURE,<br />
+        <span className="film-title-veins">MEASURED.</span>
       </h2>
-      <button className="film-cta finale-reveal" onClick={onExplore}>
+      <button className={`film-cta ${reveal}`} onClick={onExplore}>
         Explore the fingerprints ↑
       </button>
-      <footer className="finale-footer finale-reveal">
+      <footer className={`finale-footer ${reveal}`}>
         <span>ICE IN HIS VEINS</span>
-        <span>nflverse play-by-play · 2023–2025 · every number traceable to a stated formula</span>
+        <span>nflverse play-by-play · 2023–2025 · every formula is in the repo</span>
       </footer>
     </section>
   );
