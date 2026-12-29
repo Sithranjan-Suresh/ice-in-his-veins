@@ -1,15 +1,24 @@
 {
-  "sentence": "When the game is on the line, Josh Allen gains +0.14 EPA per play over his usual self \u2014 while Caleb Williams loses 0.17. Clutch isn't a vibe. It's a fingerprint.",
+  "sentence": "Josh Allen gains 0.13 EPA per play over his own baseline in leverage tier 5. Caleb Williams loses 0.13 in tier 4.",
+  "caveat": "Both 95% intervals include zero, so neither shift is proven yet.",
   "riser": {
     "player_id": "00-0034857",
     "player_name": "Josh Allen",
     "bin_index": 5,
-    "epa_delta": 0.143
+    "epa_delta": 0.126,
+    "epa_delta_ci": [
+      -0.0181,
+      0.2702
+    ]
   },
   "faller": {
     "player_id": "00-0039918",
     "player_name": "Caleb Williams",
     "bin_index": 4,
-    "epa_delta": -0.1721
+    "epa_delta": -0.1334,
+    "epa_delta_ci": [
+      -0.2895,
+      0.0228
+    ]
   }
 }

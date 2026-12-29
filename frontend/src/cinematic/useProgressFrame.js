@@ -1,6 +1,6 @@
-// Runs a rAF loop while a cinema section is pinned, handing the latest scroll
+// Runs a rAF loop while a cinema section is on screen, handing the latest scroll
 // progress (0..1) to the draw callback. Acts write styles / paint canvases
-// directly from this — no React re-renders on the scroll path.
+// directly from this, with no React re-renders on the scroll path.
 import { useEffect, useRef } from "react";
 
 export default function useProgressFrame(progressRef, active, fn) {
@@ -22,6 +22,19 @@ export default function useProgressFrame(progressRef, active, fn) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [active, progressRef]);
+
+  // Also draw once after every render, so data that arrives while the page is
+  // still shows up, and an act scrolled past quickly settles on its last frame.
+  useEffect(() => {
+    fnRef.current(progressRef.current || 0);
+  });
+
+  // resizing a canvas clears it, so redraw after the act has resized its own
+  useEffect(() => {
+    const redraw = () => fnRef.current(progressRef.current || 0);
+    window.addEventListener("resize", redraw);
+    return () => window.removeEventListener("resize", redraw);
+  }, [progressRef]);
 }
 
 // helpers for choreographing acts

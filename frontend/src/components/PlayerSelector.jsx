@@ -1,4 +1,5 @@
 import { MAX_COMPARED_PLAYERS, PLAYER_COLORS } from "../lib/format";
+import Headshot from "./Headshot";
 import "./PlayerSelector.css";
 
 // Player cards double as the comparison controls: clicking adds/removes a QB
@@ -16,17 +17,14 @@ export default function PlayerSelector({ index, selected, onToggle }) {
         return (
           <button
             key={p.player_id}
+            aria-pressed={isSelected}
             className={`player-card ${isSelected ? "selected" : ""}`}
             style={isSelected ? { "--player-color": PLAYER_COLORS[pos] } : undefined}
             disabled={disabled}
             onClick={() => onToggle(p.player_id)}
             title={disabled ? `Remove a player first (max ${MAX_COMPARED_PLAYERS})` : undefined}
           >
-            {p.headshot_url ? (
-              <img src={p.headshot_url} alt="" className="player-headshot" loading="lazy" />
-            ) : (
-              <div className="player-headshot placeholder" />
-            )}
+            <Headshot player={p} className="player-headshot" />
             <span className="player-name">{p.player_name}</span>
             <span className="player-team">{p.team}</span>
           </button>

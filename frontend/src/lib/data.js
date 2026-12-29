@@ -1,4 +1,4 @@
-// Static data access — all app data is precomputed JSON served from /data.
+// Static data access. All app data is precomputed JSON served from /data.
 // Per-player files are cached after first fetch so switching players is instant.
 
 const playerCache = new Map();
@@ -27,7 +27,9 @@ export function loadShrinkageProof() {
 
 export async function loadPlayer(playerId) {
   if (!playerCache.has(playerId)) {
-    playerCache.set(playerId, fetchJson(`/data/players/${playerId}.json`));
+    const request = fetchJson(`/data/players/${playerId}.json`);
+    playerCache.set(playerId, request);
+    request.catch(() => playerCache.delete(playerId)); // so a retry refetches
   }
   return playerCache.get(playerId);
 }

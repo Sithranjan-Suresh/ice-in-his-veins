@@ -1,4 +1,4 @@
-"""Stage 8 — Output validation.
+"""Stage 8: Output validation.
 
 Checks every exported JSON file against the schema in engineering_spec.md
 before the pipeline is considered done: required keys, types, 5 bins per
@@ -75,12 +75,14 @@ def validate_player_file(path: Path) -> None:
         _check(shr_w <= raw_w + 1e-9, f"{path.name} bin{i}: shrunk band wider than raw")
 
     ins = d["actionable_insight"]
-    for key in ("sentence", "trigger_bin_index", "metric", "metric_delta", "metric_delta_ci"):
+    for key in ("sentence", "trigger_bin_index", "metric", "metric_delta", "metric_delta_ci", "clear"):
         _check(key in ins, f"{path.name}: insight missing {key}")
     _check(any(ch.isdigit() for ch in ins["sentence"]),
            f"{path.name}: insight sentence has no real number")
     _check(ins["trigger_bin_index"] in (4, 5), f"{path.name}: bad trigger bin")
     _check_interval(ins["metric_delta_ci"], f"{path.name}: insight CI")
+    lo, hi = ins["metric_delta_ci"]
+    _check(ins["clear"] == (lo > 0 or hi < 0), f"{path.name}: insight 'clear' disagrees with its CI")
 
 
 def validate_all() -> None:
@@ -98,14 +100,20 @@ def validate_all() -> None:
         for key in ("player_id", "player_name", "team", "headshot_url"):
             _check(key in entry, f"players_index: missing {key}")
 
+    headline = json.loads((DATA_DIR / "headline.json").read_text())
+    for key in ("sentence", "caveat", "riser", "faller"):
+        _check(key in headline, f"headline: missing {key}")
+    for side in ("riser", "faller"):
+        _check_interval(headline[side]["epa_delta_ci"], f"headline {side} CI")
+
     proof = json.loads((DATA_DIR / "shrinkage_proof.json").read_text())
     for key in ("entries", "raw_spread", "shrunk_spread", "overstatement_ratio", "sentence"):
         _check(key in proof, f"shrinkage_proof: missing {key}")
     _check(len(proof["entries"]) == len(player_files), "shrinkage_proof: entry count mismatch")
     _check(proof["shrunk_spread"] <= proof["raw_spread"] + 1e-9,
-           "shrinkage_proof: shrunk spread wider than raw — shrinkage should compress, not expand")
+           "shrinkage_proof: shrunk spread wider than raw, but shrinkage should narrow it")
 
-    print(f"validation OK: {len(player_files)} player files, league_avg, index, shrinkage_proof")
+    print(f"validation OK: {len(player_files)} player files, league_avg, index, headline, shrinkage_proof")
 
 
 if __name__ == "__main__":

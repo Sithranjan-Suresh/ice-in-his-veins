@@ -4,74 +4,74 @@
   "team": "CIN",
   "season_scope": "2023-2025",
   "total_plays": 1407,
-  "baseline_epa": 0.0812,
-  "baseline_cpoe": 2.4893,
+  "baseline_epa": 0.0831,
+  "baseline_cpoe": 2.6296,
   "bins": [
     {
       "bin_index": 1,
       "leverage_range": [
         0.0,
-        2.692
+        2.693
       ],
       "n_plays": 143,
       "n_cpoe_plays": 122,
-      "epa_per_play_raw": -0.0225,
-      "epa_per_play_shrunk": -0.0118,
+      "epa_per_play_raw": -0.0084,
+      "epa_per_play_shrunk": -0.0022,
       "cpoe_raw": 8.6339,
-      "cpoe_shrunk": 2.5721,
+      "cpoe_shrunk": 2.5265,
       "confidence_interval_epa": [
-        -0.1729,
-        0.1492
+        -0.135,
+        0.1307
       ],
       "confidence_interval_epa_raw": [
-        -0.2811,
-        0.2361
+        -0.2217,
+        0.2049
       ],
       "confidence_interval_cpoe": [
-        -1.494,
-        6.6383
+        -1.501,
+        6.554
       ],
       "confidence_interval_cpoe_raw": [
-        0.9167,
-        16.3512
+        0.9168,
+        16.3511
       ],
-      "shrink_weight_epa": 0.3879,
-      "shrink_weight_cpoe": 0.2776,
-      "league_avg_epa": -0.005,
-      "league_avg_cpoe": 0.2426
+      "shrink_weight_epa": 0.388,
+      "shrink_weight_cpoe": 0.2724,
+      "league_avg_epa": 0.0018,
+      "league_avg_cpoe": 0.2404
     },
     {
       "bin_index": 2,
       "leverage_range": [
-        2.692,
+        2.693,
         3.625
       ],
       "n_plays": 287,
       "n_cpoe_plays": 252,
-      "epa_per_play_raw": 0.071,
-      "epa_per_play_shrunk": 0.0624,
+      "epa_per_play_raw": 0.0533,
+      "epa_per_play_shrunk": 0.0507,
       "cpoe_raw": 3.6747,
-      "cpoe_shrunk": 2.302,
+      "cpoe_shrunk": 2.2882,
       "confidence_interval_epa": [
-        -0.0726,
-        0.1973
+        -0.0601,
+        0.1615
       ],
       "confidence_interval_epa_raw": [
-        -0.1078,
-        0.2497
+        -0.0929,
+        0.1996
       ],
       "confidence_interval_cpoe": [
-        -1.2538,
-        5.8577
+        -1.2416,
+        5.8181
       ],
       "confidence_interval_cpoe_raw": [
-        -1.6403,
-        8.9897
+        -1.6405,
+        8.9899
       ],
-      "shrink_weight_epa": 0.5701,
-      "shrink_weight_cpoe": 0.4476,
-      "league_avg_epa": 0.051,
-      "league_avg_cpoe": 1.1898
+      "shrink_weight_epa": 0.5742,
+      "shrink_weight_cpoe": 0.441,
+      "league_avg_epa": 0.0471,
+      "league_avg_cpoe": 1.1942
     },
     {
       "bin_index": 3,
@@ -81,106 +81,107 @@
       ],
       "n_plays": 323,
       "n_cpoe_plays": 288,
-      "epa_per_play_raw": 0.0982,
-      "epa_per_play_shrunk": 0.0812,
-      "cpoe_raw": 4.2574,
-      "cpoe_shrunk": 2.4893,
+      "epa_per_play_raw": 0.1023,
+      "epa_per_play_shrunk": 0.0831,
+      "cpoe_raw": 4.5626,
+      "cpoe_shrunk": 2.6296,
       "confidence_interval_epa": [
-        -0.0466,
-        0.209
+        -0.0212,
+        0.1873
       ],
       "confidence_interval_epa_raw": [
-        -0.0648,
-        0.2613
+        -0.0297,
+        0.2344
       ],
       "confidence_interval_cpoe": [
-        -0.9479,
-        5.9265
+        -0.7843,
+        6.0435
       ],
       "confidence_interval_cpoe_raw": [
-        -0.6841,
-        9.199
+        -0.3795,
+        9.5046
       ],
-      "shrink_weight_epa": 0.6146,
-      "shrink_weight_cpoe": 0.4838,
-      "league_avg_epa": 0.054,
-      "league_avg_cpoe": 0.8321
+      "shrink_weight_epa": 0.6232,
+      "shrink_weight_cpoe": 0.4772,
+      "league_avg_epa": 0.0512,
+      "league_avg_cpoe": 0.8654
     },
     {
       "bin_index": 4,
       "leverage_range": [
         4.223,
-        5.042
+        5.041
       ],
-      "n_plays": 362,
-      "n_cpoe_plays": 324,
-      "epa_per_play_raw": 0.1934,
-      "epa_per_play_shrunk": 0.1231,
-      "cpoe_raw": 4.0424,
-      "cpoe_shrunk": 2.3906,
+      "n_plays": 363,
+      "n_cpoe_plays": 325,
+      "epa_per_play_raw": 0.1483,
+      "epa_per_play_shrunk": 0.0967,
+      "cpoe_raw": 3.9256,
+      "cpoe_shrunk": 2.2951,
       "confidence_interval_epa": [
-        -0.0089,
-        0.2551
+        -0.0112,
+        0.2045
       ],
       "confidence_interval_epa_raw": [
-        0.0213,
-        0.3655
+        0.0087,
+        0.2879
       ],
       "confidence_interval_cpoe": [
-        -0.9836,
-        5.7649
+        -1.0551,
+        5.6453
       ],
       "confidence_interval_cpoe_raw": [
-        -0.7175,
-        8.8023
+        -0.829,
+        8.6801
       ],
-      "shrink_weight_epa": 0.5886,
-      "shrink_weight_cpoe": 0.5025,
-      "league_avg_epa": 0.0225,
-      "league_avg_cpoe": 0.722
+      "shrink_weight_epa": 0.5967,
+      "shrink_weight_cpoe": 0.4965,
+      "league_avg_epa": 0.0203,
+      "league_avg_cpoe": 0.6873
     },
     {
       "bin_index": 5,
       "leverage_range": [
-        5.042,
+        5.041,
         10.0
       ],
-      "n_plays": 292,
-      "n_cpoe_plays": 241,
-      "epa_per_play_raw": 0.1097,
-      "epa_per_play_shrunk": 0.0784,
-      "cpoe_raw": 5.536,
-      "cpoe_shrunk": 2.135,
+      "n_plays": 291,
+      "n_cpoe_plays": 240,
+      "epa_per_play_raw": 0.0781,
+      "epa_per_play_shrunk": 0.0569,
+      "cpoe_raw": 5.3342,
+      "cpoe_shrunk": 2.0063,
       "confidence_interval_epa": [
-        -0.0604,
-        0.2172
+        -0.0579,
+        0.1718
       ],
       "confidence_interval_epa_raw": [
-        -0.0783,
-        0.2977
+        -0.0778,
+        0.234
       ],
       "confidence_interval_cpoe": [
-        -1.5009,
-        5.7709
+        -1.6043,
+        5.6169
       ],
       "confidence_interval_cpoe_raw": [
-        -0.0585,
-        11.1304
+        -0.2692,
+        10.9377
       ],
-      "shrink_weight_epa": 0.5453,
-      "shrink_weight_cpoe": 0.4224,
-      "league_avg_epa": 0.0409,
-      "league_avg_cpoe": -0.352
+      "shrink_weight_epa": 0.5427,
+      "shrink_weight_cpoe": 0.4152,
+      "league_avg_epa": 0.0317,
+      "league_avg_cpoe": -0.3564
     }
   ],
   "actionable_insight": {
-    "sentence": "Don't bet on Joe Burrow blinking: in leverage tier 4 of 5, his EPA per play rises 0.04 points above his own mid-leverage baseline.",
-    "trigger_bin_index": 4,
+    "sentence": "In leverage tier 5 of 5, Joe Burrow's EPA per play drops 0.03 points below his tier 3 baseline. The 95% interval includes zero, so this could be noise. Don't change a game plan over it.",
+    "trigger_bin_index": 5,
     "metric": "epa",
-    "metric_delta": 0.0419,
+    "metric_delta": -0.0261,
     "metric_delta_ci": [
-      -0.0902,
-      0.1739
-    ]
+      -0.1812,
+      0.129
+    ],
+    "clear": false
   }
 }

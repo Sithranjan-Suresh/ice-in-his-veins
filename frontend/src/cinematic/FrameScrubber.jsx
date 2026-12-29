@@ -1,4 +1,4 @@
-// Scroll-scrubbed frame sequence on canvas — the Awwwards staple. Given a
+// Scroll-scrubbed frame sequence on canvas. Given a
 // frame sequence manifest entry ({ base, count, ext, pad }), lazily preloads
 // frames when the section approaches the viewport and paints the frame that
 // matches current scroll progress, cover-fitted to the canvas.

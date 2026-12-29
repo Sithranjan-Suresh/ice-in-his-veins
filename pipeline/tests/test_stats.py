@@ -1,4 +1,4 @@
-"""Unit tests on the statistical machinery itself — not just output schema.
+"""Unit tests on the statistical machinery.
 
 Run with: pytest pipeline/tests -v
 These exercise leverage(), binning, and shrinkage() directly against
@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from leverage import leverage_score  # noqa: E402
 from binning import compute_bin_edges, assign_bins  # noqa: E402
 from shrinkage import estimate_prior_strength, apply_shrinkage  # noqa: E402
+from insights import baseline_delta, generate_insight  # noqa: E402
 
 
 # ---------------------------------------------------------------- leverage --
@@ -38,7 +39,7 @@ def test_leverage_bounded_zero_to_ten():
 def test_leverage_zero_when_any_factor_is_zero():
     # a 30-point-lead kneel-down at 1 min left: score differential blows the
     # tightness factor toward zero, so leverage must collapse regardless of
-    # the other three factors — this is the geometric mean's whole point
+    # the other three factors
     lev = leverage_score(
         pd.Series([0.999]), pd.Series([35.0]), pd.Series([60.0]),
         pd.Series([1.0]), pd.Series([10.0]),
@@ -47,7 +48,7 @@ def test_leverage_zero_when_any_factor_is_zero():
 
 
 def test_leverage_high_for_a_tense_late_moment():
-    # tied game, 4th-and-2, 2 minutes left — every factor should be near its
+    # tied game, 4th-and-2, 2 minutes left: every factor should be near its
     # maximum, so leverage should sit in the top half of the 0-10 scale
     lev = leverage_score(
         pd.Series([0.5]), pd.Series([-3.0]), pd.Series([120.0]),
@@ -107,8 +108,7 @@ def test_shrink_weight_between_zero_and_one():
 
 
 def test_larger_sample_shrinks_less():
-    """A QB-bin with many plays should stay closer to raw than one with few —
-    the entire empirical-Bayes argument the product is built on."""
+    """A QB-bin with many plays should stay closer to raw than one with few."""
     league = pd.DataFrame({
         "bin_index": [1],
         "epa_mean": [0.0], "epa_var": [2.0],
@@ -151,6 +151,38 @@ def test_shrunk_confidence_interval_never_wider_than_raw():
     })
     out = apply_shrinkage(players, league, k, k)
     assert out["epa_se_shrunk"].iloc[0] <= out["epa_se_raw"].iloc[0]
+
+
+# ---------------------------------------------------------------- insights --
+
+def _player_rows(tier4_epa, se):
+    """One player whose only movement is EPA in tier 4."""
+    return pd.DataFrame({
+        "bin_index": [1, 2, 3, 4, 5],
+        "epa_shrunk": [0.0, 0.0, 0.0, tier4_epa, 0.0], "epa_se_shrunk": [se] * 5,
+        "cpoe_shrunk": [0.0] * 5, "cpoe_se_shrunk": [2.0] * 5,
+    })
+
+
+def test_delta_error_includes_the_baseline_error():
+    delta, se = baseline_delta(_player_rows(-0.15, 0.07), "epa", 4)
+    assert delta == pytest.approx(-0.15)
+    assert se == pytest.approx(0.07 * np.sqrt(2))
+
+
+def test_no_advice_when_interval_includes_zero():
+    # 0.15 is more than 1.96 x 0.07, so ignoring the baseline's own error
+    # would wrongly call this shift clear
+    ins = generate_insight(_player_rows(-0.15, 0.07), "Test QB")
+    assert ins["clear"] is False
+    assert "could be noise" in ins["sentence"]
+
+
+def test_advice_when_interval_excludes_zero():
+    ins = generate_insight(_player_rows(-0.30, 0.07), "Test QB")
+    assert ins["clear"] is True
+    assert (ins["metric"], ins["trigger_bin_index"]) == ("epa", 4)
+    assert "excludes zero" in ins["sentence"]
 
 
 if __name__ == "__main__":

@@ -1,28 +1,30 @@
-# Ice in His Veins — Product Specification
+# Ice in His Veins: product specification
 
-## Product Requirements (what must be true at submission)
+*Planning notes from the hackathon. For what was built and what it found, see the [README](README.md).*
 
-1. The app must load with a hero screen showing an animated leverage gauge and the headline finding, with no login or setup required.
-2. A curated set of 5–8 QBs must have fully computed, accurate Pressure Fingerprint curves, each including confidence bands.
-3. Every displayed metric must trace back to a stated, documented formula visible on the Methodology Card — no unexplained numbers anywhere in the UI.
-4. The comparison view must support at least 2 simultaneous players with visibly distinct curves.
-5. Every player must have at least one auto-generated actionable insight sentence with a real computed number (not a placeholder).
-6. The app must be fully navigable and comprehensible within 90 seconds by someone unfamiliar with the project.
-7. The app must run as a static, deployed, publicly accessible link with no backend uptime dependency (precomputed data only).
+## Requirements at submission
 
-## User Stories
+1. The app must load with a hero screen showing an animated leverage gauge and the headline finding, without a login or any setup.
+2. A curated set of 5–8 QBs must have complete, accurate Pressure Fingerprint curves with confidence bands.
+3. Every displayed metric must come from a formula stated on the Methodology Card. The UI must not show unexplained numbers.
+4. The comparison view must support at least 2 players at once, with curves that are easy to tell apart.
+5. Every player must have at least one generated insight sentence containing a computed number.
+6. Someone new to the project must be able to navigate and understand the app within 90 seconds.
+7. The app must run as a public static site that uses only precomputed data, with no backend.
+
+## User stories
 
 **US-1**
-As a judge landing on the page cold, I want to immediately see a specific, numeric headline finding, so that I understand the project's value before exploring further.
+As a judge landing on the page cold, I want to see a specific headline finding with a number right away, so that I know what the project offers before I explore it.
 *Acceptance criteria:*
 - Headline sentence renders within 2 seconds of page load, with a real number, not placeholder text.
-- Sentence is grammatically plain-English, no jargon without a one-word explanation nearby.
+- Sentence is in plain English, and any jargon has a short explanation nearby.
 
 **US-2**
 As a judge, I want to select a quarterback and see their Pressure Fingerprint curve, so that I can understand how their performance changes with leverage.
 *Acceptance criteria:*
 - Selecting a player renders a curve across all 5 leverage bins within 1 second.
-- Curve shows both EPA/play and CPOE (toggleable or dual-axis, whichever is clearer — resolved during design).
+- Curve shows both EPA/play and CPOE (a toggle or a dual axis, to be decided during design).
 - Player's own baseline (median-leverage performance) is visibly marked on the curve.
 
 **US-3**
@@ -33,11 +35,11 @@ As a judge, I want to see confidence bands and understand where the data is reli
 - Sample size (number of plays) per leverage bin is displayed on hover or as a visible label.
 
 **US-4**
-As a judge, I want to compare two quarterbacks side by side, so that I can see the thesis (some players improve, some decline) proven visually.
+As a judge, I want to compare two quarterbacks side by side, so that I can see whether some players improve and others decline.
 *Acceptance criteria:*
 - User can add a second player to the same chart.
 - Curves are visually distinguishable (color, legend).
-- The numeric gap at the highest leverage bin is displayed as text, not just implied by the chart.
+- The numeric gap at the highest leverage bin is displayed as text next to the chart.
 
 **US-5**
 As a coach or front-office persona, I want a single plain-English actionable sentence per player, so that I know what to do with this information.
@@ -51,17 +53,17 @@ As a judge unfamiliar with advanced football analytics, I want to understand the
 - Methodology Card explains the leverage score formula in one short paragraph plus the formula itself.
 - Shrinkage/confidence-band approach is explained in one short paragraph, avoiding unexplained statistical jargon (e.g., "empirical Bayes" gets a one-sentence plain-language gloss if used at all).
 
-## Edge Cases to Handle
+## Edge cases to handle
 
 - **Low sample size at highest leverage bin for a given player**: confidence band must widen visibly rather than the curve silently showing a misleadingly precise point estimate.
-- **Player with insufficient total snaps to include reliably**: excluded from the curated list entirely rather than shown with a broken/empty curve — curation happens at data-prep time, not at render time.
+- **Player with insufficient total snaps to include reliably**: left out of the curated list during data prep, so the app never renders a broken or empty curve.
 - **Missing play-by-play fields for older or unusual plays** (e.g., no CPOE on non-pass plays): excluded from the CPOE calculation specifically without breaking the EPA calculation for that bin.
 - **Two identical players selected in comparison view**: prevent via UI (disable already-selected player in the second picker) rather than rendering a duplicate/degenerate comparison.
-- **Slow network / data load on first visit**: show a lightweight loading state on the hero screen rather than a blank page, so the 90-second judge clock isn't wasted on a spinner with no context.
+- **Slow network / data load on first visit**: show a light loading state on the hero screen, so a judge with 90 seconds never sees a blank page.
 
-## Feature Priority
+## Feature priority
 
-**P0 (demo-blocking — nothing ships without these):**
+**P0 (required for the demo):**
 - Hero screen with animated gauge + headline finding
 - Pressure Fingerprint curve rendering for the curated player list
 - Confidence bands visible by default

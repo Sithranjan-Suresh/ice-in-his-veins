@@ -1,36 +1,31 @@
 # Pipeline
 
-Offline batch pipeline: nflverse play-by-play → leverage scores → binned metrics → empirical-Bayes shrinkage → static JSON in `/data`.
-
-Run end-to-end with:
+Turns nflverse play-by-play into the JSON files in `/data`: leverage scores, tier averages, empirical-Bayes shrinkage, and 95% intervals.
 
 ```
-python pipeline/run_pipeline.py
+python pipeline/run_pipeline.py             # from the committed snapshot
+python pipeline/run_pipeline.py --refresh   # download new data first
 ```
 
-## Data notes (exploration pass, 2023–2025 seasons)
+## Data notes (2023 to 2025 seasons)
 
-Source: nflverse play-by-play via `nfl_data_py`, filtered to QB dropbacks
-(`qb_dropback == 1`: pass attempts, sacks, scrambles) with valid `epa`, `wp`,
-`down`, and QB `id`. Result: **63,555 dropbacks, 188 QBs**.
+The source is nflverse play-by-play, filtered to dropbacks (`qb_dropback == 1`:
+pass attempts, sacks, scrambles) with a valid `epa`, `wp`, `down` and passer
+`id`. That leaves **63,554 dropbacks by 188 passers**, saved in `snapshot/`.
 
-- `wp`, `epa`, `score_differential`, `game_seconds_remaining`, `down`, `ydstogo`:
-  fully populated after the ingest filter (0% null).
-- `cpoe`: null on **15.7% of dropbacks** — sacks, scrambles, spikes/throwaways,
-  and other plays without a chartable pass attempt. Handling: these plays are
-  **excluded from CPOE aggregates only**; they still count toward EPA/play and
-  bin sample sizes for EPA. CPOE bins report their own (smaller) `n`.
-- Marquee QB dropback counts (2023–2025): Mahomes 2,184 · Allen 1,993 ·
-  Prescott 1,691 · Jackson 1,594 · Burrow 1,407 · C. Williams 1,406 (2024–2025
-  only, rookie season 2024).
-- `wp` spans the full 0–1 range; `epa` spans roughly −12.7 to +8.9 per play.
+- `wp`, `epa`, `score_differential`, `game_seconds_remaining`, `down` and
+  `ydstogo` have no missing values after the filter.
+- `cpoe` is missing on **15.6% of dropbacks**: sacks, scrambles, throwaways and
+  other plays without a chartable pass. Those plays are left out of the CPOE
+  averages but still count toward EPA, so each tier has its own CPOE sample size.
+- Dropbacks per quarterback run from 1,171 (Maye, 2024 and 2025 only) to 2,184
+  (Mahomes).
+- `epa` runs from about −10.7 to +7.2 per play.
 
 ## Leverage score formula
 
-**One sentence:** A play's leverage is the geometric mean of four dials, each
-between 0 and 1 — how close the game is to a coin flip, how tight the score is,
-how little time remains, and how decisive the down-and-distance is — scaled to
-0–10.
+A play's leverage is the geometric mean of four factors, each between 0 and 1,
+scaled to 0 to 10.
 
 ```
 leverage = 10 × (closeness × tightness × urgency × criticality)^(1/4)
@@ -41,26 +36,33 @@ urgency     = exp(−seconds_remaining / 1200)   # clock pressure, 20-min e-fold
 criticality = (down + min(ydstogo, 10)/10) / 5 # later downs, longer distance → 1
 ```
 
-Why this form and not weighted categories:
+Why this form:
 
-- **No weights to hand-pick.** The geometric mean treats all four factors
-  symmetrically; there is no tunable coefficient a skeptic can accuse of being
-  fit to a narrative.
-- **All dials must be high for high leverage.** A geometric mean (unlike an
-  average) collapses toward zero if any factor is near zero — a 4th-and-goal in
-  a 30-point blowout is correctly *not* high leverage, and a tied game at
-  kickoff is only mid-leverage because there's still time to recover.
-- **Each factor has a natural functional form**, not an arbitrary one:
-  closeness is the linear distance of win probability from certainty;
-  tightness decays exponentially with score margin using one score (8 points)
-  as the scale; urgency decays exponentially with clock (20-minute e-folding,
-  so the 4th quarter dominates); criticality rises linearly through the down
-  sequence with a within-down distance adjustment.
+- **No weights.** The geometric mean treats all four factors the same, so there
+  is no coefficient to tune toward a result.
+- **One low factor pulls the whole score down.** A 4th-and-goal in a 30-point
+  blowout is not high leverage. A tied game at kickoff is only medium leverage,
+  because there is still time to recover.
+- **Each factor has a simple shape.** Closeness falls linearly as win
+  probability moves away from 50%. Tightness decays with the score margin, using
+  one score (8 points) as the scale. Urgency decays with time left, on a
+  20-minute scale. Criticality rises with the down, plus a distance adjustment.
 
-Sanity anchors (computed, see `leverage.py`):
-a late one-score 4th-and-2 scores ≈ 8.5/10; a kneel-down with a 30-point lead
-scores ≈ 0.7/10; an opening-drive snap in a tied game scores ≈ 3.7/10.
+The two scales, 8 points and 20 minutes, are choices I made, not values fit to data.
 
-Plays are then assigned to **5 league-wide quantile bins** of this score, so
-bins are consistent across players and each bin has comparable league-wide
-sample size.
+Three example plays, printed by `leverage.py`: a late one-score 4th-and-2 scores
+about 8.5, a kneel-down with a 30-point lead about 0.7, and an opening-drive snap
+in a tied game about 3.7.
+
+Plays are then split into five tiers at the league-wide quintiles of this score.
+
+## Shrinkage and intervals
+
+For each metric and tier, `shrunk = w·raw + (1 − w)·league`, with `w = n / (n + k)`.
+`k` is the play-to-play variance divided by the variance between quarterbacks,
+both estimated from the data (`shrinkage.py`).
+
+A shift is a tier's shrunk average minus the same quarterback's tier 3 average.
+Both are estimates, so the shift's standard error is
+`sqrt(se_tier² + se_tier3²)` (`insights.py`). An earlier version left out the
+tier 3 error, which made the intervals too narrow.

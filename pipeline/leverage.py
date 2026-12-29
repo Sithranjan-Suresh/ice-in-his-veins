@@ -1,4 +1,4 @@
-"""Stage 2 — Leverage score.
+"""Stage 2: Leverage score.
 
 leverage = 10 * (closeness * tightness * urgency * criticality) ** (1/4)
 
@@ -9,8 +9,8 @@ high, and there is no tunable coefficient.
 import numpy as np
 import pandas as pd
 
-SCORE_SCALE = 8.0        # one score (TD + 2pt) — tightness e-folding
-CLOCK_SCALE = 1200.0     # seconds — urgency e-folding (20 minutes)
+SCORE_SCALE = 8.0        # one score (TD + 2pt), tightness e-folding
+CLOCK_SCALE = 1200.0     # seconds, urgency e-folding (20 minutes)
 
 
 def leverage_score(

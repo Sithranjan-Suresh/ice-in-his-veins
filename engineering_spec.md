@@ -1,8 +1,10 @@
-# Ice in His Veins — Engineering Specification
+# Ice in His Veins: engineering specification
 
-No code. Design only — an engineer should be able to implement directly from this document without further design decisions.
+*Planning notes from the hackathon. For what was built and what it found, see the [README](README.md).*
 
-## Overall Architecture
+This is a design document with no code. An engineer should be able to build from it without making further design decisions.
+
+## Architecture
 
 ```
 ┌─────────────────────────┐
@@ -48,11 +50,11 @@ No code. Design only — an engineer should be able to implement directly from t
      (Vercel / Netlify / GitHub Pages)
 ```
 
-No live backend server is required at demo time. All computation happens once, offline, in the data pipeline; the frontend consumes precomputed static JSON. This eliminates server-uptime risk during judging and keeps the entire submission reproducible from a single pipeline script plus a static frontend build.
+There is no live backend at demo time. The pipeline does all the computation offline, once, and the frontend reads the JSON it writes. No server can go down during judging, and anyone can reproduce the submission with one pipeline script and a static frontend build.
 
-## Data Model
+## Data model
 
-**Leverage bins**: 5 fixed bins per player, defined by quantile or fixed thresholds of the leverage score (to be finalized during data exploration — quantile-based bins are preferred so each bin has a comparable sample size before shrinkage).
+**Leverage bins**: 5 bins per player, set by quantiles or fixed thresholds of the leverage score. To be decided during data exploration. Quantiles are preferred because each bin then has a similar sample size before shrinkage.
 
 **Per-player JSON schema** (`/data/players/{player_id}.json`):
 ```
@@ -60,7 +62,7 @@ No live backend server is required at demo time. All computation happens once, o
   "player_id": string,
   "player_name": string,
   "team": string,
-  "season_scope": string,        // e.g., "2023-2025" — state the seasons included
+  "season_scope": string,        // e.g., "2023-2025", the seasons included
   "total_plays": integer,
   "baseline_epa": float,          // player's own median-leverage EPA/play
   "baseline_cpoe": float,
@@ -88,53 +90,57 @@ No live backend server is required at demo time. All computation happens once, o
 }
 ```
 
-**League baseline JSON** (`/data/league_avg.json`): same bin structure, aggregated across all qualifying QBs league-wide, used as the comparison line on every fingerprint chart.
+**League baseline JSON** (`/data/league_avg.json`): the same bin structure, aggregated across all qualifying QBs. It is the comparison line on every fingerprint chart.
 
-**Player index JSON** (`/data/players_index.json`): lightweight list of `{player_id, player_name, team, headshot_url}` for populating selection dropdowns without loading full per-player data upfront.
+**Player index JSON** (`/data/players_index.json`): a short list of `{player_id, player_name, team, headshot_url}`, so the player picker can load without the full per-player data.
 
-## Metric Computation — Algorithm Detail
+## Metric computation
 
-1. **Leverage score per play**: derived from win probability (distance from 0.5, scaled), score differential, time remaining, and down/distance — combined using a single documented formula (finalize exact functional form during build; the constraint is that it must be a formula, not four independently hand-weighted categories, and must be stated in full on the Methodology Card).
-2. **Binning**: assign each play to one of 5 quantile-based leverage bins, computed league-wide so bins are consistent across players.
-3. **Raw metric per bin**: EPA/play and CPOE, computed as simple means within each player-bin group.
-4. **Empirical-Bayes shrinkage**: for each player-bin, shrink the raw mean toward the league-wide mean for that bin, with shrinkage weight inversely proportional to `n_plays` in that bin (standard empirical-Bayes / James-Stein-style shrinkage — low-sample bins pull harder toward league average, high-sample bins stay close to raw).
-5. **Confidence intervals**: computed per bin from the shrunk estimate's standard error, scaled by sample size — rendered as the band width on the frontend chart.
-6. **Actionable insight generation**: for each player, identify the bin index where the shrunk metric first crosses a defined degradation/improvement threshold relative to their own baseline; generate the sentence template from that bin's data. This must be computed from real thresholds, not authored per player, to satisfy product spec US-5's acceptance criteria.
+1. **Leverage score per play**: one documented formula that combines win probability (distance from 0.5, scaled), score differential, time remaining, and down and distance. The exact form is decided during the build. It must be a formula, not four hand-weighted categories, and the Methodology Card must state it in full.
+2. **Binning**: assign each play to one of 5 quantile-based leverage bins. The quantiles are league-wide, so bins are the same for every player.
+3. **Raw metric per bin**: EPA/play and CPOE as simple means within each player-bin group.
+4. **Empirical-Bayes shrinkage**: pull each player-bin mean toward the league mean for that bin. The fewer plays in the bin (`n_plays`), the harder the pull.
+5. **Confidence intervals**: computed per bin from the standard error of the shrunk estimate, and drawn as the band on the chart.
+6. **Insight sentence**: for each player, find the first bin where the shrunk metric crosses a set threshold relative to the player's own baseline, and fill the sentence template from that bin. Thresholds must be computed, not written per player, to meet US-5 in the product spec.
 
-## Frontend Architecture
+## Frontend
 
-- **Framework**: React SPA (functional components, hooks-based state).
-- **Routing**: single-page, no routing library needed — view state (hero / fingerprint / comparison) managed via local component state, not URL routes, since there's no need for deep-linkable sub-pages at this scope.
+- **Framework**: React SPA with functional components and hooks.
+- **Routing**: none. Local component state switches between the hero, fingerprint, and comparison views, because nothing needs its own URL at this scope.
 - **Component hierarchy**:
   - `App`
-    - `HeroScreen` (gauge animation, headline finding, CTA into main app)
+    - `HeroScreen` (gauge animation, headline finding, button into the main app)
     - `MainDashboard`
       - `PlayerSelector` (reads `players_index.json`)
-      - `FingerprintChart` (renders one or more player curves, reads per-player JSON)
-      - `ShrinkageToggle` (controls raw vs. shrunk display in `FingerprintChart`)
-      - `MethodologyCard` (static content, formula + explanation)
-      - `InsightPanel` (renders `actionable_insight.sentence` for the currently selected player)
-      - `ComparisonControls` (add/remove players from the chart, max reasonable limit e.g. 3)
-- **Charting**: use a charting library capable of rendering line/area charts with confidence bands (shaded area between CI bounds) — this is a standard layered line + area chart, no custom rendering engine needed.
-- **State management**: local React state is sufficient at this scope — selected player(s), shrinkage toggle state, and loaded JSON data held in `MainDashboard`. No global state library needed.
-- **Data fetching**: static `fetch()` calls to the JSON files at build/runtime; no loading spinner needed beyond a brief skeleton state given file sizes are small (precomputed, per-player, not raw play-by-play).
+      - `FingerprintChart` (draws one or more player curves from the per-player JSON)
+      - `ShrinkageToggle` (switches `FingerprintChart` between raw and shrunk values)
+      - `MethodologyCard` (formula and explanation)
+      - `InsightPanel` (shows `actionable_insight.sentence` for the selected player)
+      - `ComparisonControls` (adds and removes players, up to about 3)
+- **Charting**: any library that can layer a line over a shaded area for the confidence band.
+- **State management**: local React state in `MainDashboard` holds the selected players, the shrinkage toggle, and the loaded JSON. No global state library is needed.
+- **Data fetching**: static `fetch()` calls to the JSON files. The files are small, so a brief skeleton state is enough.
 
-## Backend Architecture
+## Pipeline
 
-There is no live backend service for the deployed submission. The "backend" is the offline data pipeline:
+The offline data pipeline takes the place of a backend.
 
-- **Pipeline structure**: a sequence of Python scripts/notebook stages — (1) data ingestion from nflverse source, (2) leverage score computation, (3) binning, (4) shrinkage + confidence interval computation, (5) actionable insight generation, (6) JSON export to `/data`.
-- **Reproducibility**: pipeline must be re-runnable end-to-end from raw nflverse data to final JSON output, since "statistically sound methods" scoring may involve a judge asking how the numbers were derived — a clean, re-runnable pipeline script is itself evidence of rigor.
-- **No LLM integration required** for the core metric — this is a deterministic statistical pipeline. If time allows, an LLM call could be used only to phrase the actionable-insight sentence template in natural language from the computed threshold values (P2, not required — a string template is sufficient and lower-risk for a live demo).
+- **Structure**: Python stages for (1) ingesting nflverse data, (2) leverage scores, (3) binning, (4) shrinkage and confidence intervals, (5) insight sentences, and (6) JSON export to `/data`.
+- **Reproducibility**: the pipeline must rerun from raw nflverse data to the final JSON, so a judge can see how any number was derived.
+- **No LLM needed**: the metric is deterministic. If time allows, an LLM could phrase the insight sentence from the computed values (P2). A string template is enough and safer for a live demo.
 
-## External Integrations
+## External integrations
 
-- **nflverse data** (via `nfl_data_py` Python package, or direct download from the nflverse data GitHub releases) — public, free, no API key or auth required. This is the sole external data dependency.
-- No sponsor APIs (none exist for this hackathon).
-- No authentication system required anywhere in the product.
+- **nflverse data**, through the `nfl_data_py` package or the nflverse GitHub releases. It is public and free, needs no API key, and is the only external data source.
+- No sponsor APIs, because this hackathon has none.
+- No authentication anywhere in the product.
 
-## Deployment Strategy
+## Deployment
 
-- **What "submitted and running" looks like**: a single static frontend build (React, bundled via standard build tooling) deployed to a static host (Vercel, Netlify, or GitHub Pages), with the precomputed `/data/*.json` files served alongside it as static assets. Public URL included in the GitHub README.
-- **Repository structure**: `/pipeline` (data processing scripts, re-runnable), `/data` (generated JSON output, committed for reproducibility and so the frontend has no external runtime dependency), `/frontend` (React app), `/README.md` (project pitch, headline finding, methodology summary, screenshots, live link).
-- **Submission-readiness checklist**: pipeline runs end-to-end without errors → JSON output validated against schema above → frontend deployed and loads within a few seconds on a cold link click → README leads with the headline finding and a screenshot, per the "no video demo required" but presentation-graded submission format.
+- **Hosting**: one static React build on Vercel, Netlify, or GitHub Pages, with the precomputed `/data/*.json` files served as static assets. The README links to the public URL.
+- **Repository structure**: `/pipeline` (rerunnable scripts), `/data` (generated JSON, committed so results are reproducible and the frontend needs nothing external at runtime), `/frontend` (React app), and `/README.md` (pitch, headline finding, methodology summary, screenshots, live link).
+- **Submission checklist**:
+  1. The pipeline runs end to end without errors.
+  2. The JSON output matches the schema above.
+  3. The deployed frontend loads within a few seconds on a first visit.
+  4. The README opens with the headline finding and a screenshot, because the submission is graded on presentation and doesn't require a demo video.

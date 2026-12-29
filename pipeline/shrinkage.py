@@ -1,4 +1,4 @@
-"""Stage 5 — Empirical-Bayes shrinkage and confidence intervals.
+"""Stage 5: Empirical-Bayes shrinkage and confidence intervals.
 
 Normal-normal empirical Bayes, per metric per bin:
 
@@ -12,7 +12,7 @@ average; high-sample bins stay close to raw. No hand-tuned constants.
 
 Confidence intervals are ±1.96 standard errors:
     raw    se = sqrt(sigma2 / n)
-    shrunk se = sqrt(sigma2 / (n + k))   (posterior sd — bands tighten with shrinkage)
+    shrunk se = sqrt(sigma2 / (n + k))   (posterior sd, so bands tighten with shrinkage)
 """
 import numpy as np
 import pandas as pd
@@ -27,7 +27,7 @@ def estimate_prior_strength(
     """Per-bin prior strength k = sigma2_bin / tau2, indexed by bin_index.
 
     tau2 (true between-QB spread of bin means) is estimated once per metric,
-    pooled across all bins — per-bin method-of-moments estimates are too noisy
+    pooled across all bins, because per-bin method-of-moments estimates are too noisy
     and can go non-positive in bins where QBs happen to cluster.
     """
     league_idx = league.set_index("bin_index")
@@ -102,6 +102,6 @@ if __name__ == "__main__":
     shrunk = apply_shrinkage(players, league, k_epa, k_cpoe)
     cols = ["player_id", "bin_index", "n_plays", "epa_raw", "epa_shrunk",
             "epa_shrink_weight", "epa_se_raw", "epa_se_shrunk"]
-    print("\nMahomes (high n) vs Burrow bin1 (low n) — shrinkage behavior:")
+    print("\nMahomes (high n) vs Burrow bin1 (low n), shrinkage behavior:")
     print(shrunk[shrunk["player_id"].isin(["00-0033873", "00-0036442"])][cols]
           .round(4).to_string(index=False))

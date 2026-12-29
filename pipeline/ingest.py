@@ -1,18 +1,19 @@
-"""Stage 1 — Ingestion.
+"""Stage 1: Ingestion.
 
 Pulls nflverse play-by-play for the season scope, filters to QB dropbacks
-(pass attempts, sacks, scrambles) with valid EPA, and caches the slimmed
-result as Parquet so downstream stages re-run fast without re-downloading.
+(pass attempts, sacks, scrambles) with valid EPA, and saves the slimmed result
+as a Parquet snapshot. The snapshot is committed: nflverse revises its EPA and
+CPOE models after the fact, so a fresh download gives slightly different
+numbers. Re-download on purpose with `run_pipeline.py --refresh`.
 """
 from pathlib import Path
 
-import nfl_data_py as nfl
 import pandas as pd
 
 SEASONS = [2023, 2024, 2025]
 
-CACHE_DIR = Path(__file__).parent / "cache"
-DROPBACKS_PARQUET = CACHE_DIR / "dropbacks.parquet"
+SNAPSHOT_DIR = Path(__file__).parent / "snapshot"
+DROPBACKS_PARQUET = SNAPSHOT_DIR / "dropbacks_2023_2025.parquet"
 
 # Columns kept for downstream stages. `id`/`name` are nflfastR's unified
 # QB identifiers on dropbacks (passer on passes/sacks, rusher on scrambles).
@@ -43,6 +44,8 @@ def load_dropbacks(seasons=SEASONS, force_refresh: bool = False) -> pd.DataFrame
     if DROPBACKS_PARQUET.exists() and not force_refresh:
         return pd.read_parquet(DROPBACKS_PARQUET)
 
+    import nfl_data_py as nfl  # only needed to refresh the snapshot
+
     pbp = nfl.import_pbp_data(seasons, downcast=True, cache=False)
 
     dropbacks = pbp[
@@ -53,7 +56,7 @@ def load_dropbacks(seasons=SEASONS, force_refresh: bool = False) -> pd.DataFrame
         & pbp["down"].notna()
     ][COLUMNS].reset_index(drop=True)
 
-    CACHE_DIR.mkdir(exist_ok=True)
+    SNAPSHOT_DIR.mkdir(exist_ok=True)
     dropbacks.to_parquet(DROPBACKS_PARQUET, index=False)
     return dropbacks
 

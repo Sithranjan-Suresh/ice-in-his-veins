@@ -5,7 +5,7 @@ import "./HeroScreen.css";
 // current leverage tier. Standalone (no `progress` prop), it sweeps once
 // from garbage time to ice-cold on mount. Given a `progress` ref (0–1,
 // written every frame by a scroll driver), the needle tracks it continuously
-// instead — used by the cinematic hero so this and the broadcast-frame HUD
+// instead. This is used by the cinematic hero so this and the broadcast-frame HUD
 // never disagree about the current leverage reading.
 const MIN_DEG = -88;
 const MAX_DEG = 72;

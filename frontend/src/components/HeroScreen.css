@@ -1,4 +1,4 @@
-/* Styles for the LeverageGauge component only — the rest of the original
+/* Styles for the LeverageGauge component. The rest of the original
    standalone hero screen was replaced by the cinematic film (see
    cinematic/acts/HeroOrbit.jsx) and no longer renders. */
 
@@ -18,7 +18,7 @@
 }
 
 /* scroll-driven mode (cinematic hero): the rAF loop sets rotation every
-   frame, so no CSS transition — a 2.4s ease would lag behind real scroll */
+   frame, so there is no CSS transition. A 2.4s ease would lag behind the scroll. */
 .needle.driven {
   transition: none;
 }

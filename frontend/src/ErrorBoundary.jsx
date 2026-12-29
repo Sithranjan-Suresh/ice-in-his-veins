@@ -1,8 +1,8 @@
 import { Component } from "react";
 
 // Last line of defense: if any part of the film throws (bad data, a canvas
-// edge case), a judge should see a clear message and a reload option, not a
-// blank white page with no explanation.
+// edge case), visitors see a message and a reload
+// button instead of a blank page.
 export default class ErrorBoundary extends Component {
   state = { error: null };
 
@@ -36,8 +36,7 @@ export default class ErrorBoundary extends Component {
           Something broke the ice
         </p>
         <p style={{ maxWidth: 480, color: "#8fa8c7" }}>
-          The film hit an unexpected error. Reloading almost always fixes it —
-          the underlying data and pipeline are unaffected.
+          The page hit an unexpected error. Try reloading it.
         </p>
         <button
           onClick={() => window.location.reload()}

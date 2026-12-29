@@ -1,7 +1,5 @@
-// Act IV — THE PRESSURE FINGERPRINT. Thousands of glowing particles assemble
-// into the flagship QB's actual shrunk EPA curve — real data, not an
-// illustration — with the confidence band condensing as a translucent ribbon.
-// This act hands off directly into the live analytics dashboard below it.
+// Act IV: particles assemble into Caleb Williams's shrunk EPA curve and its
+// confidence band, using the same data as the dashboard chart below.
 import { useEffect, useMemo, useRef, useState } from "react";
 import CinemaSection from "../CinemaSection";
 import useProgressFrame, { seg, easeOut, easeInOut } from "../useProgressFrame";
@@ -187,8 +185,8 @@ function Stage({ progressRef, active, player }) {
         <h2 className="act-name">The pressure <em>fingerprint</em></h2>
       </header>
       <p className="film-line fingerprint-caption" ref={captionRef}>
-        {player ? `${player.player_name}'s actual curve — EPA per play across five
-        leverage tiers, confidence band and all.` : ""}
+        {player ? `${player.player_name}'s real EPA per play across the five leverage
+        tiers, with its 95% confidence band.` : ""}
       </p>
     </div>
   );

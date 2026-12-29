@@ -1,8 +1,7 @@
 import "./ShrinkageToggle.css";
 
-// The signature interactive moment: flipping this visibly morphs the curves
-// between raw bin averages and shrunk (small-sample-honest) estimates, and
-// the confidence bands change width with it.
+// Switches the curves and their bands between raw tier averages and the
+// versions corrected for sample size.
 export default function ShrinkageToggle({ shrunk, onChange }) {
   return (
     <label className="shrink-toggle">
