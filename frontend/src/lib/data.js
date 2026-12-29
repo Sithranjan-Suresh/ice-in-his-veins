@@ -1,4 +1,4 @@
-// Static data access — all app data is precomputed JSON served from /data.
+// Static data access. All app data is precomputed JSON served from /data.
 // Per-player files are cached after first fetch so switching players is instant.
 
 const playerCache = new Map();

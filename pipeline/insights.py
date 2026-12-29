@@ -1,6 +1,6 @@
-"""Stage 6 — Baselines and actionable insight sentences.
+"""Stage 6: Baselines and insight sentences.
 
-Baseline: the player's own performance at median leverage — the shrunk EPA/play
+Baseline: the player's own performance at median leverage, i.e. the shrunk EPA/play
 and CPOE in bin 3 (the middle league-wide leverage quintile). Every curve is
 read relative to "this player's typical mid-leverage self."
 

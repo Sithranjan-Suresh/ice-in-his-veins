@@ -17,8 +17,8 @@ import MethodologyCinema from "./cinematic/acts/MethodologyCinema";
 import Finale from "./cinematic/acts/Finale";
 import "./cinematic/cinematic.css";
 
-// MainDashboard pulls in recharts (~150kB+) — it's four pinned acts below
-// the fold, so it loads in the background while the film plays instead of
+// MainDashboard pulls in recharts (~150kB+). It sits four acts below the
+// fold, so it loads in the background while the film plays instead of
 // blocking the hero's first paint.
 const MainDashboard = lazy(() => import("./components/MainDashboard"));
 

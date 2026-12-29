@@ -1,7 +1,5 @@
-// Act II — ICE IN HIS VEINS. Procedural fallback: a branching vein network
-// grows and glows across the stage as scroll advances, then the veins hand
-// off to the language of analytics — the metric names surface at the branch
-// tips. When the generated macro sequence exists it plays behind instead.
+// Act II: a branching vein network grows as you scroll, then the metric names
+// appear over it. A clip or frame sequence from the manifest plays behind it.
 import { useEffect, useRef } from "react";
 import CinemaSection from "../CinemaSection";
 import useProgressFrame, { seg, easeOut, easeInOut } from "../useProgressFrame";

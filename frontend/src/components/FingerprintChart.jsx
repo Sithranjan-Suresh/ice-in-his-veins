@@ -80,7 +80,7 @@ export default function FingerprintChart({ players, metric, shrunk }) {
   // the player's own tier 3 average, raw or corrected to match the curve
   const baseline = single ? (single.bins[2][binFields(metric, shrunk).value]) : null;
 
-  // US-4: state the gap at maximum leverage as text, not just visually.
+  // US-4: state the gap at maximum leverage as text.
   let gapText = null;
   if (players.length >= 2) {
     const last = rows[rows.length - 1];

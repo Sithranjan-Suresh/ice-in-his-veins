@@ -1,7 +1,7 @@
-"""Stage 4 — Raw per-player-per-bin metrics.
+"""Stage 4: Raw per-player-per-bin metrics.
 
 EPA/play and CPOE means per (player, bin). CPOE-null plays (sacks, scrambles,
-throwaways — no chartable pass attempt) are excluded from CPOE aggregates only;
+throwaways, which have no chartable pass) are excluded from CPOE aggregates only;
 they still count toward EPA and its sample size, so each bin carries separate
 n for the two metrics.
 
@@ -68,6 +68,6 @@ if __name__ == "__main__":
     print(league.round(4).to_string(index=False))
 
     players = player_bin_metrics(df, list(CURATED_QBS))
-    print("\nsample — Mahomes and C.Williams:")
+    print("\nsample: Mahomes and C.Williams:")
     show = players[players["player_id"].isin(["00-0033873", "00-0039918"])]
     print(show.round(4).to_string(index=False))

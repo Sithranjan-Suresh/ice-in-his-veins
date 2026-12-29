@@ -1,7 +1,6 @@
-// Act III — PRESSURE, SUSPENDED. Football data as physical objects: glass
-// panels carrying the real league numbers orbit slowly through depth while
-// faint field markings scroll beneath. Panels are DOM so the numbers are
-// always real, crisp, and accessible.
+// Act III: glass panels with the real league numbers orbit slowly over faint
+// field markings. The panels are DOM elements, so the text stays sharp and
+// screen readers can read it.
 import { useEffect, useRef, useState } from "react";
 import CinemaSection from "../CinemaSection";
 import useProgressFrame, { seg, easeOut } from "../useProgressFrame";
@@ -64,7 +63,7 @@ function Stage({ progressRef, active, league }) {
       title: "Qualifying dropbacks",
       body: (
         <p className="glass-big mono">
-          {league ? league.n_qualifying_dropbacks.toLocaleString() : "—"}
+          {league ? league.n_qualifying_dropbacks.toLocaleString() : "Loading…"}
         </p>
       ),
     },

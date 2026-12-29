@@ -39,8 +39,8 @@ function Stage({ progressRef, active, duel }) {
       vsRef.current.style.opacity = t;
       vsRef.current.style.transform = `scale(${0.6 + 0.4 * t})`;
     }
-    // finish counting soon after the cards settle (0.3) — leaving the payoff
-    // number stuck at 0.00 for most of the section reads as broken, not epic
+    // finish counting soon after the cards settle (0.3), because a number
+    // stuck at 0.00 for most of the section looks broken
     const count = easeOut(seg(p, 0.22, 0.5));
     if (duel && leftNumRef.current) {
       leftNumRef.current.textContent =

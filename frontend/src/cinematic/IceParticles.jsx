@@ -16,7 +16,7 @@ export default function IceParticles() {
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // pre-rendered soft dot sprite — much cheaper than per-frame gradients
+    // pre-rendered soft dot sprite, much cheaper than per-frame gradients
     const sprite = document.createElement("canvas");
     sprite.width = sprite.height = 32;
     const sctx = sprite.getContext("2d");

@@ -1,7 +1,7 @@
 // Shared display constants and formatters.
 
 // Ice (holds under pressure) / Heat (melts under pressure) / Silver (neutral
-// third comparison slot) — ties the chart into the film's visual thesis.
+// third comparison slot). These match the colors in the scroll sections.
 export const PLAYER_COLORS = ["#67e8f9", "#ff5a1e", "#cbd5e1"];
 
 export const MAX_COMPARED_PLAYERS = 3;
@@ -10,13 +10,13 @@ export const METRICS = {
   epa: {
     label: "EPA / play",
     longLabel: "Expected Points Added per play",
-    format: (v) => (v == null ? "—" : v.toFixed(3)),
+    format: (v) => (v == null ? "n/a" : v.toFixed(3)),
     delta: (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)} EPA/play`,
   },
   cpoe: {
     label: "CPOE",
     longLabel: "Completion % Over Expected",
-    format: (v) => (v == null ? "—" : `${v.toFixed(1)}%`),
+    format: (v) => (v == null ? "n/a" : `${v.toFixed(1)}%`),
     delta: (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)} pts`,
   },
 };

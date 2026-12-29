@@ -1,8 +1,6 @@
-// Act I — THE CELEBRATION. The photo is the first impression: on load, just
-// Caleb, full frame, nothing overlapping him. Scrolling is what reveals the
-// title and the rest of the credit block — the film waits for the viewer to
-// engage instead of dumping everything on them at once. If a generated
-// orbit sequence ever lands in the manifest, it scrubs behind everything.
+// Act I: the page opens on the photo alone. Scrolling reveals the title and the
+// rest of the credit block. If the manifest has an orbit sequence, it replaces
+// the photo.
 import { useEffect, useRef, useState } from "react";
 import CinemaSection from "../CinemaSection";
 import useProgressFrame, { seg, easeOut } from "../useProgressFrame";
@@ -23,7 +21,7 @@ function Stage({ progressRef, active, asset, heroImage, headline, flagship, onEn
 
   // scroll drives the camera (slow push-in toward the veins tap) and reveals
   // the credit block in sequence, then lifts it away as the film moves to
-  // Act II — nothing but the photo shows until the viewer starts scrolling
+  // Act II
   useProgressFrame(progressRef, active, (p) => {
     if (photoRef.current) {
       const scale = 1.06 + 0.12 * p;

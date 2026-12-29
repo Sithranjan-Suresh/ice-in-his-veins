@@ -1,4 +1,4 @@
-"""Stage 3 — Binning.
+"""Stage 3: Binning.
 
 Assigns each play to one of 5 leverage bins using league-wide quantiles
 (20/40/60/80th percentiles of the leverage score across ALL dropbacks), so bin

@@ -1,7 +1,5 @@
-// The signature device: the whole page is framed as a broadcast. Two fixed
-// letterbox bars carry mono telemetry, and the leverage readout climbs from
-// L1 to L5 as you scroll — the page enacts the metric it argues for. A film
-// grain layer sits over everything to kill the flat-CSS look.
+// Frames the page like a TV broadcast: two fixed letterbox bars, a leverage
+// readout that climbs from L1 to L5 as you scroll, and a film grain layer.
 import { useEffect, useRef } from "react";
 
 const TIERS = [

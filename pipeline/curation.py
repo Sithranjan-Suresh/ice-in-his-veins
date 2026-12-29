@@ -1,4 +1,4 @@
-"""Stage 3.5 — Curated QB list.
+"""Stage 3.5: Curated QB list.
 
 The curated list is fixed here at data-prep time (product spec edge case:
 players with insufficient samples are excluded up front, never rendered with

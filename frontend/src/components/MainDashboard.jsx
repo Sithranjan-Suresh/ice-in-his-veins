@@ -8,7 +8,7 @@ import InsightPanel from "./InsightPanel";
 import MethodologyCard from "./MethodologyCard";
 import "./MainDashboard.css";
 
-const DEFAULT_PLAYER = "00-0039918"; // Caleb Williams — the flagship
+const DEFAULT_PLAYER = "00-0039918"; // Caleb Williams, the flagship
 
 export default function MainDashboard({ onBackToHero }) {
   const [index, setIndex] = useState(null);

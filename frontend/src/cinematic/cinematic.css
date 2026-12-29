@@ -1,5 +1,5 @@
 /* ============================================================
-   THE FILM — broadcast cinema design language
+   Broadcast cinema design language
    Obsidian ground · glacier cyan (ice, holding) · heat orange
    (pressure, melting) · bone text. Archivo Black shouts,
    Fraunces whispers, IBM Plex Mono reads the telemetry.
@@ -284,8 +284,8 @@
   max-width: 660px;
 }
 
-/* hidden until scroll reveals it (see HeroOrbit's useProgressFrame) — the
-   photo alone is the first impression on load */
+/* hidden until scroll reveals it (see HeroOrbit's useProgressFrame), so
+   only the photo shows on load */
 .hero-credit > * {
   opacity: 0;
 }
@@ -317,7 +317,7 @@
   text-shadow: 0 20px 80px rgba(2, 4, 9, 0.8);
 }
 
-/* a deliberate small circular mark, not the font's oversized period glyph */
+/* small circle used in place of the font's oversized period */
 .heat-dot {
   display: inline-block;
   width: 0.16em;

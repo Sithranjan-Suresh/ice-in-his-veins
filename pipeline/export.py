@@ -1,9 +1,9 @@
-"""Stage 7 — Static JSON export to /data.
+"""Stage 7: Static JSON export to /data.
 
 Writes:
-  data/players/{player_id}.json  — full Pressure Fingerprint per curated QB
-  data/league_avg.json           — league-wide per-bin baseline
-  data/players_index.json        — lightweight selector list with headshots
+  data/players/{player_id}.json   full Pressure Fingerprint per curated QB
+  data/league_avg.json            league-wide per-bin baseline
+  data/players_index.json         lightweight selector list with headshots
 """
 import json
 from pathlib import Path
@@ -166,7 +166,7 @@ def _export_shrinkage_proof(shrunk: pd.DataFrame, curated: dict[str, str]) -> No
 def _export_headline(shrunk: pd.DataFrame, curated: dict[str, str]) -> None:
     """Hero headline: the biggest high-leverage EPA riser vs. the biggest faller.
 
-    Rule-based, not authored: for each curated QB take the shrunk EPA delta vs.
+    For each curated QB take the shrunk EPA delta vs.
     their own median-leverage baseline in the top two leverage bins; the
     headline pairs the max positive delta with the max negative delta.
     """

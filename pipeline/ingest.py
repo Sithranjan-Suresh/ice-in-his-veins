@@ -1,4 +1,4 @@
-"""Stage 1 — Ingestion.
+"""Stage 1: Ingestion.
 
 Pulls nflverse play-by-play for the season scope, filters to QB dropbacks
 (pass attempts, sacks, scrambles) with valid EPA, and saves the slimmed result

@@ -9,7 +9,7 @@ const src = join(here, "..", "..", "data");
 const dest = join(here, "..", "public", "data");
 
 if (!existsSync(src)) {
-  console.error(`copy-data: source not found: ${src} — run the pipeline first`);
+  console.error(`copy-data: source not found: ${src}. Run the pipeline first.`);
   process.exit(1);
 }
 rmSync(dest, { recursive: true, force: true });

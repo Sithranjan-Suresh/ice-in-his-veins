@@ -1,6 +1,6 @@
 // Runs a rAF loop while a cinema section is on screen, handing the latest scroll
 // progress (0..1) to the draw callback. Acts write styles / paint canvases
-// directly from this — no React re-renders on the scroll path.
+// directly from this, with no React re-renders on the scroll path.
 import { useEffect, useRef } from "react";
 
 export default function useProgressFrame(progressRef, active, fn) {
