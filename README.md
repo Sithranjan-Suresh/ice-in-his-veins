@@ -27,6 +27,19 @@ Screenshots: [opening](docs/screenshot-hero.png), [dashboard](docs/screenshot-da
 
 4. **Test each shift.** For each quarterback, the pipeline takes the strongest change from his tier 3 baseline and computes a 95% interval that includes the error in both tiers. The app only gives coaching advice if that interval excludes zero. None currently does.
 
+## Does the correction help?
+
+[`pipeline/backtest.py`](pipeline/backtest.py) fits everything on earlier seasons and predicts each quarterback's tier averages in the next one. It scores mean squared error against what happened, for quarterbacks with at least 40 plays in the tier in both periods.
+
+| Trained on | Predicts | Metric | Predictions | Error vs. raw averages | Error vs. league average |
+|---|---|---|---|---|---|
+| 2023 | 2024 | EPA | 131 | 31% lower | 12% lower |
+| 2023 | 2024 | CPOE | 117 | 34% lower | the same |
+| 2023 and 2024 | 2025 | EPA | 142 | 33% lower | 8% higher |
+| 2023 and 2024 | 2025 | CPOE | 133 | 33% lower | 5% higher |
+
+So the corrected averages are a much better guess than the raw ones. They don't reliably beat guessing the league average, which fits the finding above: at a single pressure level, there isn't much proven difference between quarterbacks.
+
 [pipeline/README.md](pipeline/README.md) covers the formula and data in detail.
 
 ## Data
@@ -39,7 +52,7 @@ nflverse revises its EPA and CPOE models over time, so a fresh download gives sl
 
 - It doesn't adjust for opponent strength. A quarterback's high-leverage numbers may partly reflect better defenses in close games.
 - Each insight card picks the strongest of four comparisons (two tiers, two metrics) and doesn't correct for that choice, so the intervals are a little optimistic.
-- It describes past plays. I haven't tested it as a forecast.
+- It isn't a strong forecast. See the backtest below.
 
 ## Run it
 
@@ -49,6 +62,7 @@ You need Python 3.11 or newer and Node 22.12 or newer.
 pip install -r pipeline/requirements.txt
 pytest pipeline/tests -v
 python pipeline/run_pipeline.py      # rebuilds /data from the snapshot
+python pipeline/backtest.py          # checks it against later seasons
 
 cd frontend
 npm ci
